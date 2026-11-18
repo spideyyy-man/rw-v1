@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll timelines: progress, reveal, inner parallax, scroll-triggered</title>
+<script src="motion-kit.js"></script>
+<link rel="stylesheet" href="motion-base.css">
+<style>
+  body { margin: 0; font: 18px/1.6 system-ui, sans-serif; color: #1b1d22; background: #f6f3ee; }
+  main { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 60vh; }
+  h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.05; margin: 30vh 0 110vh; }  /* cards start below the fold: see the first-viewport rule */
+  .card { margin: 0 0 30vh; background: #fff; border-radius: 12px; overflow: clip; box-shadow: 0 6px 24px rgb(0 0 0 / .08); }
+  .card p { padding: 1rem 1.25rem 1.25rem; margin: 0; }
+
+  /* 1. Reading progress: scroll() on the root. transform only, so it can run on the compositor. */
+  .progress { position: fixed; inset: 0 0 auto; height: 4px; background: #0b5; transform-origin: 0 50%; transform: scaleX(0); z-index: 10; }
+  @supports (animation-timeline: scroll()) {
+    html:not(.mk-js-scroll):not(.calm) .progress {
+      animation: grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+  @keyframes grow { to { transform: scaleX(1); } }
+  /* Calm keeps the information (how far am I?) without the moving bar: hide it, a scrollbar exists. */
+  .calm .progress { display: none; }
+
+  /* 2. Inner parallax: the picture drifts 8% inside its frame while the frame crosses the viewport.
+        Subtle on purpose; it is decoration, so Calm removes it entirely. */
+  .media { aspect-ratio: 16 / 9; overflow: clip; }
+  .media > div { height: 116%; margin-top: -8%;
+    background: linear-gradient(135deg, #2a6f97, #61a5c2 40%, #f4d58d 70%, #bf0603); }
+  @supports (animation-timeline: view()) {
+    html:not(.mk-js-scroll):not(.calm) .media > div {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+  @keyframes drift { from { translate: 0 -7%; } to { translate: 0 7%; } }
+
+  /* 3. Scroll-TRIGGERED (not scrubbed): plays on a clock once the element enters,
+        reverses when it leaves. Chrome 145+. Fallback: IntersectionObserver adds .is-on. */
+  .badge { display: inline-block; padding: .5rem 1rem; border-radius: 999px; background: #1b1d22; color: #fff; }
+  @keyframes pop { from { opacity: 0; scale: .92; } }
+  @supports (timeline-trigger: --t view() entry 100% exit 0%) {
+    html:not(.calm):not(.no-trigger) .badge {
+      timeline-trigger: --t view() entry 100% exit 0%;
+      trigger-scope: --t;
+      animation: pop var(--dur-spring) var(--spring) both;
+      animation-trigger: --t play-forwards play-backwards;
+    }
+  }
+  html.no-trigger:not(.calm) .badge { opacity: 0; scale: .92; transition: opacity var(--dur-medium) var(--ease-out), scale var(--dur-spring) var(--spring); }
+  html.no-trigger:not(.calm) .badge.is-on { opacity: 1; scale: 1; }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<main>
+  <h1>Scroll timelines, native first</h1>
+  <article class="card" data-reveal id="c1">
+    <div class="media"><div></div></div>
+    <p>Card one. The card rises as it enters (view() with animation-range: entry). The picture drifts inside its frame.</p>
+  </article>
+  <article class="card" data-reveal id="c2">
+    <div class="media"><div></div></div>
+    <p>Card two. <a href="#c3">A link inside a reveal</a> is always visible when focused.</p>
+  </article>
+  <p><span class="badge" id="badge">Admissions open</span></p>
+  <article class="card" data-reveal id="c3">
+    <div class="media"><div></div></div>
+    <p>Card three.</p>
+  </article>
+</main>
+<script>
+  // Fallback for the scroll-triggered badge (Safari, Firefox, ?fallback=1).
+  (function () {
+    var sup = CSS.supports('timeline-trigger: --t view() entry 100% exit 0%') && !MK.calm &&
+      new URLSearchParams(location.search).get('fallback') !== '1';
+    if (sup) return;
+    document.documentElement.classList.add('no-trigger');
+    var b = document.getElementById('badge');
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { b.classList.toggle('is-on', e.isIntersecting); });
+    }).observe(b);
+    // JS fallback for the progress bar: one rAF per scroll, transform only.
+    if (MK.native || MK.calm) return;
+    var bar = document.querySelector('.progress'), queued = false;
+    addEventListener('scroll', function () {
+      if (queued) return; queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        var max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0).toFixed(4) + ')';
+      });
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>

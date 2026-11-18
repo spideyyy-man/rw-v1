@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .g { fill: #12182b; } .m { fill: #faf9f5; }
+    @media (prefers-color-scheme: dark) { .g { fill: #faf9f5; } .m { fill: #12182b; } }
+  </style>
+  <rect class="g" width="64" height="64" rx="14"/>
+  <!-- a simple mark: two rising bars (a height ruler). Replace with the client's real mark. -->
+  <rect class="m" x="17" y="30" width="10" height="20" rx="2"/>
+  <rect class="m" x="37" y="14" width="10" height="36" rx="2"/>
+</svg>

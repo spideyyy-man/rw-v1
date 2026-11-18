@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal scene (the SKILL.md snippet)</title>
+<script src="motion-kit.js"></script>
+<link rel="stylesheet" href="motion-base.css">
+<style>
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; background: #111; color: #fff; }
+  .pad { height: 50vh; }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .near { clip-path: inset(60% 0 0 0); }
+  h2 { position: relative; margin: 0; padding: 30vh 6vw 0; font-size: clamp(1.6rem, 5vw, 3rem); }
+</style>
+</head>
+<body>
+<div class="pad"></div>
+<!-- Copied verbatim from SKILL.md, step 3 -->
+<section data-scene style="height:300vh" aria-labelledby="h">
+  <div class="stage">
+    <img class="far" src="media/poster.webp" alt="">  <img class="near" src="media/seq/f040.webp" alt="">
+    <h2 id="h"><span class="line" style="--a:.05;--b:.2">Day one.</span>
+               <span class="line" style="--a:.4;--b:.55">Everything here is taller than me.</span></h2>
+  </div>
+</section>
+<style>
+  .near { translate: 0 calc(var(--p) * -20vh); }
+  .line { display: block; --t: clamp(0, (var(--p) - var(--a)) / (var(--b) - var(--a)), 1);
+          opacity: var(--t); translate: 0 calc((1 - var(--t)) * .5em); }
+  .calm .near { translate: none; }
+</style>
+<div class="pad"></div>
+</body>
+</html>

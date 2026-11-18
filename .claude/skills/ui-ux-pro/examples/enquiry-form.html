@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Admissions enquiry · ui-ux-pro example</title>
+<meta name="description" content="Example: a mobile admissions enquiry form with plain errors, an error summary and a WhatsApp handoff.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tokens.css">
+<style>
+main { padding-block: var(--space-7) var(--space-9); }
+.lede { font-size: var(--step-1); color: var(--color-ink-soft); margin: 0 0 var(--space-6); }
+form { display: grid; gap: var(--space-6); max-width: 34rem; }
+.field { display: grid; gap: var(--space-2); }
+label, legend { font-weight: 600; font-size: var(--step-0); }
+.hint { color: var(--color-ink-soft); font-size: var(--step--1); margin: 0; }
+.opt { font-weight: 400; color: var(--color-ink-soft); }
+input[type=text], input[type=tel], input[type=email], input[inputmode=numeric], select {
+  min-height: var(--field-h); width: 100%; padding: 0 var(--space-3);
+  font: inherit; font-size: max(16px, 1rem); /* 16px+ stops iOS zoom-on-focus */
+  color: inherit; background: var(--color-surface);
+  border: var(--field-border); border-radius: var(--field-radius);
+}
+input:focus-visible, select:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.date { display: flex; gap: var(--space-3); }
+.date .field { gap: var(--space-1); }
+.date label { font-weight: 400; }
+.date input { width: 4.5ch; min-width: 4.5rem; text-align: center; }
+.date .yy input { width: 7rem; }
+.radios { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.radio { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap); padding: 0 var(--space-4) 0 var(--space-3);
+  border: var(--field-border); border-radius: var(--radius-pill); cursor: pointer; background: var(--color-surface); }
+.radio input { width: 22px; height: 22px; accent-color: var(--color-action); margin: 0; }
+.radio:has(input:checked) { border-color: var(--color-action); box-shadow: inset 0 0 0 1px var(--color-action); }
+.radio:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/* Error state: colour + icon + text + thicker border (never colour alone) */
+.error { display: flex; gap: var(--space-2); align-items: flex-start; color: var(--color-danger); font-weight: 600; font-size: var(--step--1); margin: 0; }
+.error[hidden] { display: none; }
+.error::before { content: "!"; flex: none; display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--color-danger); color: #fff; font-size: .8rem; margin-top: .1rem; }
+[aria-invalid="true"] { border-color: var(--color-danger) !important; border-width: 2.5px !important; background: var(--color-danger-bg) !important; }
+.field:has([aria-invalid="true"]), fieldset:has([aria-invalid="true"]) { padding-left: var(--space-3); border-left: 4px solid var(--color-danger); }
+
+.summary { border: 3px solid var(--color-danger); border-radius: var(--radius-2); padding: var(--space-4) var(--space-5); margin-bottom: var(--space-6); background: var(--color-surface); max-width: 34rem; }
+.summary:focus { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.summary h2 { font: 700 var(--step-1)/1.3 var(--font-text); margin: 0 0 var(--space-2); }
+.summary ul { margin: 0; padding-left: var(--space-5); }
+.summary a { color: var(--color-danger); font-weight: 600; }
+
+.notice { font-size: var(--step--1); color: var(--color-ink-soft); margin: 0; }
+.submit { display: grid; gap: var(--space-3); }
+.submit .btn { width: 100%; min-height: 56px; font-size: var(--step-1); }
+.or { margin: 0; }
+.done { border-radius: var(--radius-2); padding: var(--space-5); background: var(--color-surface); box-shadow: var(--shadow-1); max-width: 34rem; }
+.done h2 { font: 700 var(--step-2)/1.25 var(--font-text); }
+.done:focus { outline: none; }
+.btn[aria-busy="true"]::after { content: ""; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap" tabindex="-1">
+  <h1>Admissions enquiry</h1>
+  <p class="lede">Four quick questions. The school office replies on WhatsApp.</p>
+
+  <!-- Error summary (GOV.UK pattern): shown on submit, receives focus, links to each field -->
+  <div class="summary" id="summary" tabindex="-1" hidden role="group" aria-labelledby="summary-h">
+    <h2 id="summary-h">Please check these</h2>
+    <ul id="summary-list"></ul>
+  </div>
+
+  <!-- data-endpoint: leave empty on pure static hosting (WhatsApp handoff). Set it to a form service URL to POST instead. -->
+  <form id="enq" novalidate data-whatsapp="919876543210" data-endpoint="">
+    <div class="field">
+      <label for="name">Your name</label>
+      <p class="error" id="name-err" hidden></p>
+      <input type="text" id="name" name="name" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next" required aria-describedby="name-err">
+    </div>
+
+    <div class="field">
+      <label for="phone">Mobile number</label>
+      <p class="hint" id="phone-hint">We reply on this number. For example, 98765 43210</p>
+      <p class="error" id="phone-err" hidden></p>
+      <!-- type=tel gives the phone keypad. tel-national: Indian parents type 10 digits, not +91 -->
+      <input type="tel" id="phone" name="phone" autocomplete="tel-national" enterkeyhint="next" required aria-describedby="phone-hint phone-err">
+    </div>
+
+    <!-- A child's date of birth: three numeric boxes (memorable date). NOT autocomplete=bday: that would fill the parent's own birthday. -->
+    <fieldset id="dob" aria-describedby="dob-hint dob-err">
+      <legend>Child's date of birth <span class="opt">(optional)</span></legend>
+      <p class="hint" id="dob-hint">For example, 14 6 2021. It helps us suggest the right class.</p>
+      <p class="error" id="dob-err" hidden></p>
+      <div class="date">
+        <div class="field"><label for="dob-d">Day</label><input type="text" inputmode="numeric" id="dob-d" name="dob-d" maxlength="2" autocomplete="off" enterkeyhint="next"></div>
+        <div class="field"><label for="dob-m">Month</label><input type="text" inputmode="numeric" id="dob-m" name="dob-m" maxlength="2" autocomplete="off" enterkeyhint="next"></div>
+        <div class="field yy"><label for="dob-y">Year</label><input type="text" inputmode="numeric" id="dob-y" name="dob-y" maxlength="4" autocomplete="off" enterkeyhint="next"></div>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="cls">Class you are asking about</label>
+      <select id="cls" name="cls">
+        <option value="">Not sure yet</option>
+        <option>LKG</option><option>UKG</option>
+        <option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option><option>Class V</option>
+        <option>Class VI</option><option>Class VII</option><option>Class VIII</option><option>Class IX</option><option>Class X</option>
+      </select>
+    </div>
+
+    <fieldset>
+      <legend>Reply to me in</legend>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="lang" value="en" checked> English</label>
+        <label class="radio" lang="ta"><input type="radio" name="lang" value="ta"> தமிழ்</label>
+      </div>
+    </fieldset>
+
+    <p class="notice">We use these details only to answer this enquiry. We do not share them. <a href="#privacy">How we handle your details</a></p>
+
+    <div class="submit">
+      <button class="btn btn--chat" type="submit" id="send">Send on WhatsApp</button>
+      <p class="or">Prefer to talk? <a href="tel:+919876543210">Call +91 98765 43210</a></p>
+    </div>
+  </form>
+
+  <section class="done" id="done" tabindex="-1" hidden aria-labelledby="done-h">
+    <h2 id="done-h">Your message is ready in WhatsApp</h2>
+    <p>Press send in WhatsApp to reach the office. If WhatsApp did not open, <a id="done-link" href="#" target="_blank" rel="noopener">open it here</a>.</p>
+    <p><button class="btn btn--secondary" type="button" id="again">Change my details</button></p>
+  </section>
+  <div class="sr-only" role="status" id="live"></div>
+</main>
+
+<script>
+(() => {
+const form = document.getElementById('enq');
+const $ = id => document.getElementById(id);
+const summary = $('summary'), list = $('summary-list'), live = $('live');
+const baseTitle = document.title;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_TA = ['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
+
+// Postel's law: accept spaces, dashes, +91 or a leading 0; store 10 digits.
+function normPhone(v) {
+  let d = v.replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  return d;
+}
+function readDob() {
+  const d = $('dob-d').value.trim(), m = $('dob-m').value.trim(), y = $('dob-y').value.trim();
+  return { d, m, y, any: !!(d || m || y) };
+}
+// Each rule returns '' (valid) or a message that says what to do, in plain words.
+const rules = {
+  name: () => $('name').value.trim() ? '' : 'Enter your name',
+  phone: () => {
+    const v = $('phone').value.trim();
+    if (!v) return 'Enter your mobile number';
+    return /^[6-9]\d{9}$/.test(normPhone(v)) ? '' : 'Enter a 10-digit mobile number, like 98765 43210';
+  },
+  dob: () => {
+    const { d, m, y, any } = readDob();
+    if (!any) return '';                       // optional
+    if (!d) return 'Date of birth must include a day';
+    if (!m) return 'Date of birth must include a month';
+    if (!y) return 'Date of birth must include a year';
+    if (!/^\d{4}$/.test(y)) return 'Year must be 4 numbers, like 2021';
+    const dt = new Date(+y, +m - 1, +d);
+    if (dt.getFullYear() !== +y || dt.getMonth() !== +m - 1 || dt.getDate() !== +d) return 'Date of birth must be a real date';
+    if (dt > new Date()) return 'Date of birth must be in the past';
+    if (new Date().getFullYear() - +y > 18) return 'Check the year: this is for a school-age child';
+    return '';
+  }
+};
+const firstInput = { name: 'name', phone: 'phone', dob: 'dob-d' };
+const inputsOf = k => k === 'dob' ? ['dob-d', 'dob-m', 'dob-y'].map($) : [$(k)];
+
+function show(k, msg) {
+  const err = $(k + '-err');
+  err.textContent = msg; err.hidden = !msg;
+  inputsOf(k).forEach(i => msg ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'));
+  return msg;
+}
+// "Reward early, punish late": validate on leaving a field the user changed;
+// once a field shows an error, re-check on every keystroke so it clears the moment it is fixed.
+const dirty = new Set();
+form.addEventListener('input', e => {
+  const k = e.target.id.startsWith('dob-') ? 'dob' : e.target.id;
+  dirty.add(k);
+  if (rules[k] && inputsOf(k).some(i => i.getAttribute('aria-invalid') === 'true')) show(k, rules[k]());
+  saveDraft();
+});
+form.addEventListener('focusout', e => {
+  const k = e.target.id.startsWith('dob-') ? 'dob' : e.target.id;
+  if (!rules[k] || !dirty.has(k)) return;
+  if (k === 'dob' && e.relatedTarget && e.relatedTarget.id && e.relatedTarget.id.startsWith('dob-')) return; // still inside the date
+  show(k, rules[k]());
+});
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const errors = Object.keys(rules).map(k => [k, show(k, rules[k]())]).filter(([, m]) => m);
+  if (errors.length) {
+    list.innerHTML = '';
+    for (const [k, m] of errors) {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#' + firstInput[k]; a.textContent = m; li.append(a); list.append(li);
+    }
+    summary.hidden = false; document.title = 'Error: ' + baseTitle;
+    summary.focus();                          // screen readers read the summary heading and list
+    return;
+  }
+  summary.hidden = true; document.title = baseTitle;
+  const data = collect();
+  if (form.dataset.endpoint) return post(data);
+  handoff(data);
+});
+// Summary links focus the field itself, with its label in view (scroll-padding handles sticky bars)
+list.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  e.preventDefault(); const el = $(a.hash.slice(1));
+  el.focus(); el.closest('.field, fieldset').scrollIntoView({ block: 'start' });
+});
+
+function collect() {
+  const { d, m, y } = readDob();
+  return { name: $('name').value.trim(), phone: normPhone($('phone').value), d, m, y,
+           cls: $('cls').value, lang: form.querySelector('[name=lang]:checked').value };
+}
+function message(x) {
+  const ta = x.lang === 'ta';
+  const dob = x.y ? `${+x.d} ${(ta ? MONTHS_TA : MONTHS)[+x.m - 1]} ${x.y}` : '';
+  // Tamil lines are drafts: a native writer must approve them before launch.
+  const L = ta
+    ? ['வணக்கம், பள்ளிச் சேர்க்கை பற்றி அறிய விரும்புகிறேன்.', 'பெயர்', 'கைபேசி', 'குழந்தையின் பிறந்த தேதி', 'வகுப்பு', 'தமிழில் பதில் அனுப்பவும்.']
+    : ['Hello, I would like to ask about admission.', 'Name', 'Mobile', "Child's date of birth", 'Class', 'Please reply in English.'];
+  return [L[0], `${L[1]}: ${x.name}`, `${L[2]}: ${x.phone.replace(/(\d{5})(\d{5})/, '$1 $2')}`,
+          dob && `${L[3]}: ${dob}`, x.cls && `${L[4]}: ${x.cls}`, L[5]].filter(Boolean).join('\n');
+}
+function handoff(x) {
+  const url = 'https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent(message(x));
+  $('done-link').href = url;
+  form.hidden = true; $('done').hidden = false; $('done').focus();
+  sessionStorage.removeItem('enq-draft');
+  window.open(url, '_blank', 'noopener');   // the panel link is the fallback if this is blocked
+}
+async function post(x) {
+  const b = $('send'); b.setAttribute('aria-busy', 'true'); b.disabled = true;
+  const label = b.textContent; b.textContent = 'Sending';
+  live.textContent = 'Sending your enquiry';
+  try {
+    const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(x) });
+    if (!r.ok) throw new Error(r.status);
+    $('done-h').textContent = 'Thank you. The office will call you.';
+    $('done').querySelector('p').textContent = 'We sent your enquiry. Keep your phone near you during school hours.';
+    form.hidden = true; $('done').hidden = false; $('done').focus();
+    sessionStorage.removeItem('enq-draft');
+  } catch (err) {
+    // Keep everything they typed. Offer a route that does not depend on our server.
+    list.innerHTML = '<li>We could not send this just now. Your details are still here. Try again, or <a href="tel:+919876543210">call the office</a>.</li>';
+    summary.hidden = false; summary.focus();
+  } finally { b.removeAttribute('aria-busy'); b.disabled = false; b.textContent = label; }
+}
+$('again').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; $('name').focus(); });
+
+// Redundant Entry (WCAG 3.3.7): carry the date of birth from the class finder (?dob=YYYY-MM-DD)
+// and keep a draft in this tab only, so a reload or a back button never wipes their typing.
+function saveDraft() { try { sessionStorage.setItem('enq-draft', JSON.stringify(collect())); } catch {} }
+(function restore() {
+  let x = null; try { x = JSON.parse(sessionStorage.getItem('enq-draft')); } catch {}
+  const q = new URLSearchParams(location.search).get('dob');
+  if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) { const [y, m, d] = q.split('-'); x = Object.assign(x || {}, { y, m: String(+m), d: String(+d) }); }
+  if (!x) return;
+  if (x.name) $('name').value = x.name;
+  if (x.phone) $('phone').value = x.phone;
+  if (x.d) $('dob-d').value = x.d; if (x.m) $('dob-m').value = x.m; if (x.y) $('dob-y').value = x.y;
+  if (x.cls) $('cls').value = x.cls;
+  if (x.lang) { const r = form.querySelector(`[name=lang][value=${x.lang}]`); if (r) r.checked = true; }
+})();
+})();
+</script>
+</body>
+</html>

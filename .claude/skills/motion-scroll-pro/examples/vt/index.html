@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · View Transitions test</title>
+<script src="../motion-kit.js"></script>
+<script src="vt.js"></script>
+<link rel="stylesheet" href="vt.css">
+<!-- The back-morph needs the grid in the DOM before first render. Measure before using this on heavy pages. -->
+<link rel="expect" blocking="render" href="#grid">
+<!-- Prerender likely next pages so the transition starts at once (Chromium; ignored elsewhere). -->
+<script type="speculationrules">
+{ "prerender": [{ "where": { "href_matches": "detail.html*" }, "eagerness": "moderate" }] }
+</script>
+</head>
+<body>
+<header><a href="index.html">Gallery</a></header>
+<main>
+  <h1>Events</h1>
+  <ul class="grid" id="grid">
+    <li data-item="1"><a href="detail.html?item=1"><div class="thumb" style="--c:#2a6f97"></div><span>Sports day</span></a></li>
+    <li data-item="2"><a href="detail.html?item=2"><div class="thumb" style="--c:#bf0603"></div><span>Science fair</span></a></li>
+    <li data-item="3"><a href="detail.html?item=3"><div class="thumb" style="--c:#0b7a4b"></div><span>Annual day</span></a></li>
+  </ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky scene: layers, crossfade, hard cut, kinetic type, all from one --p</title>
+<script src="motion-kit.js"></script>
+<link rel="stylesheet" href="motion-base.css">
+<style>
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #f4efe6; background: #101418; }
+  .pad { height: 70vh; display: grid; place-items: center; color: #9aa; }
+
+  /* The scene is 320vh tall: 100vh of stage + 220vh of travel. The stage pins for the travel. */
+  [data-scene] { height: 320vh; }
+  .stage { display: grid; }
+  .stage > * { grid-area: 1 / 1; }
+
+  /* Layers: depth from DIFFERENT rates, never from one plane moving. Only translate/scale/opacity. */
+  .plane { inset: 0; position: absolute; will-change: translate, scale; }
+  .far  { background: radial-gradient(120% 80% at 70% 20%, #3d5a80, #101418 70%);
+          translate: 0 calc(var(--p) * -4vh); scale: calc(1.08 - var(--p) * .06); }
+  .mid  { background: radial-gradient(40% 30% at 30% 70%, #ee6c4d 0 40%, transparent 41%);
+          translate: 0 calc(var(--p) * -14vh); }
+  .near { background: linear-gradient(transparent 70%, #0b0e11 70%);
+          translate: 0 calc(var(--p) * -26vh); }
+
+  /* Crossfade: picture B over picture A, opacity window 0.30 .. 0.45 of the scene. */
+  .b { background: radial-gradient(60% 50% at 60% 40%, #98c1d9, transparent 70%);
+       opacity: clamp(0, (var(--p) - .30) / .15, 1); }
+
+  /* Hard cut at the midpoint: the tone behind the copy switches, it never blends (and reverses exactly). */
+  .tone { position: absolute; inset: auto 0 0; height: 30%;
+          background: #1d3557; }
+  .tone::after { content: ""; position: absolute; inset: 0; background: #6d2e46;
+          opacity: clamp(0, (var(--p) - .5) * 100000, 1); }
+
+  /* Kinetic type tied to scroll: each line owns a window [--a, --b] of the scene. */
+  .copy { align-self: end; padding: 0 6vw 10vh; position: relative; max-width: 40rem; }
+  .copy h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.08; margin: 0; }
+  .line { display: block;
+          --t: clamp(0, (var(--p) - var(--a)) / (var(--b) - var(--a)), 1);
+          opacity: var(--t);
+          translate: 0 calc((1 - var(--t)) * .5em); }
+
+  /* Calm: unpinned, stacked, every line visible, the cut already made, no layer offsets. */
+  .calm [data-scene] .plane { translate: none; scale: none; }
+  .calm .stage { min-height: 100vh; }
+</style>
+</head>
+<body>
+<div class="pad">Scroll down</div>
+<section data-scene id="scene" aria-labelledby="scene-h">
+  <div class="stage">
+    <div class="plane far" aria-hidden="true"></div>
+    <div class="plane b" aria-hidden="true"></div>
+    <div class="plane mid" aria-hidden="true"></div>
+    <div class="plane near" aria-hidden="true"></div>
+    <div class="tone" aria-hidden="true"></div>
+    <div class="copy">
+      <h2 id="scene-h">
+        <span class="line" style="--a:.05;--b:.20">Day one.</span>
+        <span class="line" style="--a:.35;--b:.50">Everything here</span>
+        <span class="line" style="--a:.60;--b:.75">is taller than me.</span>
+      </h2>
+    </div>
+  </div>
+</section>
+<div class="pad">After the scene</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+/* polish.css: the small things that read as "professional".
+   Copy what you need. Every rule here is exercised by ../../test/run-tests.cjs.
+   Tokens: replace the six values with the client's own. */
+:root {
+  --ink: #12182b;          /* text */
+  --paper: #faf9f5;        /* page ground */
+  --accent: #1d4ed8;       /* links, focus ring on light */
+  --accent-on-dark: #fcd34d;
+  --header-h: 64px;        /* keep in sync with the sticky header */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;     /* form controls and scrollbars match the page */
+}
+
+/* 1. Focus that is always visible and never hidden under a sticky header
+      (WCAG 2.2 SC 2.4.7 and 2.4.11; technique C43 uses scroll-padding). */
+html { scroll-padding-top: calc(var(--header-h) + 8px); scroll-padding-bottom: 96px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.on-dark :focus-visible { outline-color: var(--accent-on-dark); }
+
+/* 2. Cursor: the native cursor, used correctly. No custom cursor images.
+      Links get "pointer" from the browser; give it to every other clickable thing. */
+button:not(:disabled), summary, label[for], select, [role="button"], [role="tab"] { cursor: pointer; }
+:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+
+/* 3. Hover only where hover exists. On touch, a tap fires a sticky false hover. */
+.btn { transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-1px); }
+  a.link:hover { text-decoration-thickness: 2px; }
+}
+.btn:active { transform: scale(0.97); }   /* press feedback everywhere, touch included */
+
+/* 4. Browser surfaces: selection, caret, underline, numerals. */
+::selection { background: var(--accent); color: #fff; }
+input, textarea { caret-color: var(--accent); }
+a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.num, table { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* 5. Page-to-page transitions for a multi-page static site.
+      Same-origin only; Chrome/Edge 126+, Safari 18.2+; others just navigate.
+      Wrapped in no-preference so Calm / reduced-motion users get a plain cut. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: var(--ease-out); }
+  .site-header { view-transition-name: site-header; } /* header stays put while the page changes */
+}
+
+/* 6. Reduced motion: fewer and gentler, not zero. Keep opacity, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .btn, .btn:hover { transform: none; }
+  [data-move] { transform: none !important; }
+}
+
+/* 7. Print: a parent prints the admissions page. Give them the facts, not the film. */
+@media print {
+  .site-header nav, .quick-actions, video, .sound-toggle, .no-print { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  a[href^="http"]::after, a[href^="tel:"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  h2, h3 { break-after: avoid; }
+  img { max-width: 60% !important; break-inside: avoid; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }

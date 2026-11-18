@@ -1,0 +1,45 @@
+/* Cross-document View Transitions for a static multi-page site.
+ * Both pages link this file. Chrome/Edge 126+, Safari 18.2+. Elsewhere the
+ * navigation is simply instant: that IS the fallback, nothing to polyfill. */
+
+@view-transition { navigation: auto; }
+
+body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #1b1d22; background: #f6f3ee; }
+header { position: sticky; top: 0; z-index: 2; padding: .8rem 1.25rem; background: #1b1d22; color: #fff;
+         view-transition-name: site-header; }        /* persists: it does not fade between pages */
+header a { color: inherit; }
+main { max-width: 52rem; margin: 0 auto; padding: 1.25rem; view-transition-name: content; }
+.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
+.grid a { display: block; color: inherit; text-decoration: none; background: #fff; border-radius: 12px; overflow: clip; }
+.thumb, .hero { aspect-ratio: 4 / 3; background: var(--c); }
+.hero { aspect-ratio: 16 / 9; border-radius: 16px; }
+.grid span { display: block; padding: .6rem .8rem; }
+
+/* Timing for every group: entrances ease out, ~300ms. Morphs of large areas can take ~400ms. */
+::view-transition-group(*) { animation-duration: 340ms; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
+
+/* Direction-aware slide of the content area, chosen per navigation in pagereveal (types). */
+@keyframes slide-out-left  { to   { translate: -6% 0; opacity: 0; } }
+@keyframes slide-in-right  { from { translate: 6% 0;  opacity: 0; } }
+@keyframes slide-out-right { to   { translate: 6% 0;  opacity: 0; } }
+@keyframes slide-in-left   { from { translate: -6% 0; opacity: 0; } }
+html:active-view-transition-type(forwards) {
+  &::view-transition-old(content) { animation: 220ms cubic-bezier(0.4, 0, 1, 1) both slide-out-left; }
+  &::view-transition-new(content) { animation: 300ms cubic-bezier(0.23, 1, 0.32, 1) both slide-in-right; }
+}
+html:active-view-transition-type(backwards) {
+  &::view-transition-old(content) { animation: 220ms cubic-bezier(0.4, 0, 1, 1) both slide-out-right; }
+  &::view-transition-new(content) { animation: 300ms cubic-bezier(0.23, 1, 0.32, 1) both slide-in-left; }
+}
+
+/* Calm (OS reduced motion OR the site's own setting): no slides, no morphs, a short crossfade only.
+ * Opacity is not "motion animation" under WCAG 2.3.3, and it still tells the eye the page changed. */
+html.calm::view-transition-group(*),
+html.calm::view-transition-old(*),
+html.calm::view-transition-new(*) { animation-duration: 0s !important; }
+html.calm::view-transition-old(root) { animation: 160ms linear both vt-fade-out !important; }
+html.calm::view-transition-new(root) { animation: 160ms linear both vt-fade-in !important; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+html.calm header, html.calm main { view-transition-name: none; }

@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Negative control for scripts/ux-audit.cjs: every problem here is deliberate.
+     The audit must FAIL this page. Never copy anything from it. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Bad page (audit negative control)</title>
+<style>
+body { margin: 0; font: 15px/1.4 system-ui, sans-serif; }
+.footer-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 120px; background: #222; color: #fff; }
+.faint { color: #9a9a9a; }
+.wide { width: 420px; background: #eee; }
+.tiny { width: 20px; height: 20px; padding: 0; font-size: 10px; }
+.spin { width: 30px; height: 30px; background: #c00; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+input { font-size: 13px; }
+a:focus, button:focus { outline: none; }
+.clip { height: 1.4em; overflow: hidden; width: 200px; }
+</style>
+</head>
+<body>
+<h2>Welcome</h2>
+<p class="faint">This grey text is too faint to read.</p>
+<p>வணக்கம் is Tamil text with no lang attribute.</p>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="width:80px;height:40px">
+<p><a href="#x">click here</a></p>
+<form><input type="text" placeholder="Your phone"></form>
+<button class="tiny">x</button>
+<a href="https://wa.me/+91-98765-43210">WhatsApp</a>
+<div class="wide">This box is wider than a 320px screen.</div>
+<p class="clip">This box clips its text when the reader increases letter and line spacing.</p>
+<div class="spin"></div>
+<div style="height:500px"></div>
+<p><a href="#a">Link A</a> · <a href="#b">Link B</a></p>
+<p style="margin-top:640px"><a href="#c">Last link</a></p>
+<div class="footer-bar"><a href="#y" style="color:#fff">Footer</a></div>
+</body>
+</html>

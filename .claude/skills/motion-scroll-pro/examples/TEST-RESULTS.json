@@ -1,0 +1,675 @@
+{
+ "date": "2026-11-05T18:44:15.351Z",
+ "chrome": "156.0.8078.49",
+ "results": [
+  {
+   "group": "scroll-timelines/native",
+   "name": "reveal: hidden while entering, fully visible once in",
+   "ok": true,
+   "detail": {
+    "opEnter": 0,
+    "opIn": 1
+   }
+  },
+  {
+   "group": "scroll-timelines/native",
+   "name": "progress bar scaleX tracks scroll at 0 / 0.5 / 1",
+   "ok": true,
+   "detail": [
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "group": "scroll-timelines/native",
+   "name": "a focused link inside a reveal is fully visible",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "group": "scroll-timelines/native",
+   "name": "scroll-triggered badge: hidden before, plays on a clock once triggered, reverses after leaving",
+   "ok": true,
+   "detail": {
+    "before": 0,
+    "at250ms": 0.924375,
+    "after": 1,
+    "afterLeaving": 0
+   }
+  },
+  {
+   "group": "scroll-timelines/native",
+   "name": "native timeline-trigger path used",
+   "ok": true
+  },
+  {
+   "group": "scroll-timelines/fallback",
+   "name": "reveal: hidden while entering, fully visible once in",
+   "ok": true,
+   "detail": {
+    "opEnter": 0,
+    "opIn": 1
+   }
+  },
+  {
+   "group": "scroll-timelines/fallback",
+   "name": "progress bar scaleX tracks scroll at 0 / 0.5 / 1",
+   "ok": true,
+   "detail": [
+    0,
+    0.5,
+    1
+   ]
+  },
+  {
+   "group": "scroll-timelines/fallback",
+   "name": "a focused link inside a reveal is fully visible",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "group": "scroll-timelines/fallback",
+   "name": "scroll-triggered badge: hidden before, plays on a clock once triggered, reverses after leaving",
+   "ok": true,
+   "detail": {
+    "before": 0,
+    "at250ms": 1,
+    "after": 1,
+    "afterLeaving": 0
+   }
+  },
+  {
+   "group": "scroll-timelines/fallback",
+   "name": "IntersectionObserver fallback used",
+   "ok": true
+  },
+  {
+   "group": "scroll-timelines/calm",
+   "name": "Calm: no running animations, content fully visible, decorative bar removed",
+   "ok": true,
+   "detail": {
+    "anims": 0,
+    "op": "1",
+    "bar": "none"
+   }
+  },
+  {
+   "group": "sticky-scene/native",
+   "name": "--p equals sticky-travel progress at 9 positions",
+   "ok": true,
+   "detail": {
+    "maxError": 0
+   }
+  },
+  {
+   "group": "sticky-scene/native",
+   "name": "hard cut: tone switches between p .49 and .51, no blend",
+   "ok": true,
+   "detail": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "group": "sticky-scene/native",
+   "name": "kinetic lines arrive in their windows",
+   "ok": true,
+   "detail": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.333,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0.333,
+     0
+    ],
+    [
+     1,
+     0.932,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0.667
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "group": "sticky-scene/native",
+   "name": "layers move at different rates (near travels further than mid)",
+   "ok": true,
+   "detail": {
+    "p0": [
+     0,
+     0
+    ],
+    "p1": [
+     -112,
+     -208
+    ]
+   }
+  },
+  {
+   "group": "sticky-scene/native",
+   "name": "scrolling back reproduces the same state (reversible)",
+   "ok": true,
+   "detail": {
+    "p": 0.25,
+    "lines": [
+     1,
+     0,
+     0
+    ],
+    "cut": 0,
+    "nearY": -52,
+    "midY": -28
+   }
+  },
+  {
+   "group": "sticky-scene/fallback",
+   "name": "--p equals sticky-travel progress at 9 positions",
+   "ok": true,
+   "detail": {
+    "maxError": 0
+   }
+  },
+  {
+   "group": "sticky-scene/fallback",
+   "name": "hard cut: tone switches between p .49 and .51, no blend",
+   "ok": true,
+   "detail": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "group": "sticky-scene/fallback",
+   "name": "kinetic lines arrive in their windows",
+   "ok": true,
+   "detail": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.333,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0.333,
+     0
+    ],
+    [
+     1,
+     0.932,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0.667
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "group": "sticky-scene/fallback",
+   "name": "layers move at different rates (near travels further than mid)",
+   "ok": true,
+   "detail": {
+    "p0": [
+     0,
+     0
+    ],
+    "p1": [
+     -112,
+     -208
+    ]
+   }
+  },
+  {
+   "group": "sticky-scene/fallback",
+   "name": "scrolling back reproduces the same state (reversible)",
+   "ok": true,
+   "detail": {
+    "p": 0.25,
+    "lines": [
+     1,
+     0,
+     0
+    ],
+    "cut": 0,
+    "nearY": -52,
+    "midY": -28
+   }
+  },
+  {
+   "group": "sticky-scene/native-vs-fallback",
+   "name": "CSS-timeline producer and JS producer agree",
+   "ok": true,
+   "detail": {
+    "maxLineOpacityDiff": 0
+   }
+  },
+  {
+   "group": "sticky-scene/calm",
+   "name": "OS reduced motion turns Calm on: unpinned, all lines visible, no animations, short section",
+   "ok": true,
+   "detail": {
+    "calm": true,
+    "pos": "relative",
+    "lines": [
+     "1",
+     "1",
+     "1"
+    ],
+    "anims": 0,
+    "height": 1
+   }
+  },
+  {
+   "group": "minimal-scene/native",
+   "name": "snippet works: lines arrive in order, near layer moves (0 -> -20vh)",
+   "ok": true,
+   "detail": [
+    {
+     "near": "0px",
+     "lines": [
+      0,
+      0
+     ]
+    },
+    {
+     "near": "0px -48px",
+     "lines": [
+      1,
+      0
+     ]
+    },
+    {
+     "near": "0px -160px",
+     "lines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "group": "minimal-scene?fallback=1",
+   "name": "snippet works: lines arrive in order, near layer moves (0 -> -20vh)",
+   "ok": true,
+   "detail": [
+    {
+     "near": "0px",
+     "lines": [
+      0,
+      0
+     ]
+    },
+    {
+     "near": "0px -48px",
+     "lines": [
+      1,
+      0
+     ]
+    },
+    {
+     "near": "0px -160px",
+     "lines": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "group": "minimal-scene?calm=1",
+   "name": "Calm: near layer at rest, both lines visible",
+   "ok": true,
+   "detail": {
+    "near": "none",
+    "lines": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "group": "scrub-sequence",
+   "name": "poster (LCP) finishes before the first sequence frame is requested",
+   "ok": true,
+   "detail": [
+    "poster-done",
+    "seq",
+    "seq"
+   ]
+  },
+  {
+   "group": "scrub-sequence",
+   "name": "drawn frame = round(p * 47), and reverses",
+   "ok": true,
+   "detail": [
+    0,
+    12,
+    24,
+    35,
+    47,
+    12
+   ]
+  },
+  {
+   "group": "scrub-sequence",
+   "name": "poster swapped for canvas only after a real frame was drawn",
+   "ok": true
+  },
+  {
+   "group": "scrub-sequence",
+   "name": "6x CPU throttle, 30-notch wheel flick: no long animation frame over 100ms",
+   "ok": true,
+   "detail": {
+    "count": 0,
+    "worst": 0
+   }
+  },
+  {
+   "group": "scrub-sequence",
+   "name": "Calm: no sequence frames fetched at all, poster shown",
+   "ok": true,
+   "detail": {
+    "seqRequests": 0
+   }
+  },
+  {
+   "group": "scrub-video/dense",
+   "name": "final currentTime matches the scroll position",
+   "ok": true,
+   "detail": {
+    "t": 2.487265,
+    "want": 2.4885
+   }
+  },
+  {
+   "group": "scrub-video/dense",
+   "name": "seek latency recorded (4x CPU)",
+   "ok": true,
+   "detail": {
+    "n": 21,
+    "median": 4,
+    "p90": 8,
+    "t": 2.487265,
+    "d": 4
+   }
+  },
+  {
+   "group": "scrub-video/sparse",
+   "name": "final currentTime matches the scroll position",
+   "ok": true,
+   "detail": {
+    "t": 2.487265,
+    "want": 2.4885
+   }
+  },
+  {
+   "group": "scrub-video/sparse",
+   "name": "seek latency recorded (4x CPU)",
+   "ok": true,
+   "detail": {
+    "n": 21,
+    "median": 21,
+    "p90": 33,
+    "t": 2.487265,
+    "d": 4
+   }
+  },
+  {
+   "group": "scrub-video/compare",
+   "name": "dense GOP seeks faster than sparse GOP (median)",
+   "ok": true,
+   "detail": {
+    "dense": {
+     "n": 21,
+     "median": 4,
+     "p90": 8,
+     "t": 2.487265,
+     "d": 4
+    },
+    "sparse": {
+     "n": 21,
+     "median": 21,
+     "p90": 33,
+     "t": 2.487265,
+     "d": 4
+    }
+   }
+  },
+  {
+   "group": "micro",
+   "name": "stagger 45ms per item, capped at 6 steps (270ms)",
+   "ok": true,
+   "detail": [
+    "0s",
+    "0.045s",
+    "0.09s",
+    "0.135s",
+    "0.18s",
+    "0.225s",
+    "0.27s",
+    "0.27s"
+   ]
+  },
+  {
+   "group": "micro",
+   "name": "switch thumb uses the spring linear() easing",
+   "ok": true,
+   "detail": "linear(0 0%, 0.0073 1.05%, 0.0289 2.22%,"
+  },
+  {
+   "group": "micro",
+   "name": "dialog enters from @starting-style (mid-transition at 60ms, opaque by 460ms)",
+   "ok": true,
+   "detail": {
+    "dMid": 0.666827,
+    "dEnd": 1
+   }
+  },
+  {
+   "group": "micro",
+   "name": "dialog stays displayed while it fades out (allow-discrete)",
+   "ok": true,
+   "detail": {
+    "open": false,
+    "display": "block",
+    "op": 0.880856
+   }
+  },
+  {
+   "group": "micro",
+   "name": "details opens with a height transition to auto (interpolate-size)",
+   "ok": true,
+   "detail": {
+    "closed": 65,
+    "at90ms": 106,
+    "at590ms": 128
+   }
+  },
+  {
+   "group": "micro",
+   "name": "site Calm switch: class on <html>, remembered, list swaps travel for a fade, status announced",
+   "ok": true,
+   "detail": {
+    "calm": true,
+    "stored": "calm",
+    "anim": "item-fade",
+    "status": "Calm mode on"
+   }
+  },
+  {
+   "group": "micro",
+   "name": "Calm survives reload",
+   "ok": true
+  },
+  {
+   "group": "view-transitions/full",
+   "name": "index -> detail: transition ran, type forwards, hero morph group exists",
+   "ok": true,
+   "detail": {
+    "page": "detail.html",
+    "vt": true,
+    "types": [
+     "forwards"
+    ],
+    "calm": false,
+    "pseudo": [
+     "::view-transition-group(root)",
+     "::view-transition-group(hero)",
+     "::view-transition-group(site-header)",
+     "::view-transition-group(content)",
+     "::view-transition-new(root)",
+     "::view-transition-old(root)",
+     "::view-transition-new(content)",
+     "::view-transition-old(content)",
+     "::view-transition-new(hero)",
+     "::view-transition-old(hero)",
+     "::view-transition-new(site-header)",
+     "::view-transition-old(site-header)"
+    ]
+   }
+  },
+  {
+   "group": "view-transitions/full",
+   "name": "detail -> index (link): type backwards, morph back into the grid",
+   "ok": true,
+   "detail": {
+    "page": "index.html",
+    "vt": true,
+    "types": [
+     "backwards"
+    ],
+    "calm": false,
+    "pseudo": [
+     "::view-transition-group(site-header)",
+     "::view-transition-group(root)",
+     "::view-transition-group(hero)",
+     "::view-transition-group(content)",
+     "::view-transition-new(root)",
+     "::view-transition-old(root)",
+     "::view-transition-new(content)",
+     "::view-transition-old(content)",
+     "::view-transition-new(hero)",
+     "::view-transition-old(hero)",
+     "::view-transition-new(site-header)",
+     "::view-transition-old(site-header)"
+    ]
+   }
+  },
+  {
+   "group": "view-transitions/full",
+   "name": "browser Back (traverse) also transitions",
+   "ok": true,
+   "detail": {
+    "page": "detail.html",
+    "vt": true,
+    "types": [
+     "forwards"
+    ],
+    "calm": false,
+    "pseudo": [
+     "::view-transition-group(root)",
+     "::view-transition-group(content)",
+     "::view-transition-group(site-header)",
+     "::view-transition-group(hero)",
+     "::view-transition-new(root)",
+     "::view-transition-old(root)",
+     "::view-transition-new(content)",
+     "::view-transition-old(content)",
+     "::view-transition-new(hero)",
+     "::view-transition-old(hero)",
+     "::view-transition-new(site-header)",
+     "::view-transition-old(site-header)"
+    ]
+   }
+  },
+  {
+   "group": "view-transitions/calm",
+   "name": "Calm: transitions still happen but only as a root crossfade (no types, no hero, no slide)",
+   "ok": true,
+   "detail": {
+    "page": "detail.html",
+    "vt": true,
+    "types": [],
+    "calm": true,
+    "pseudo": [
+     "::view-transition-group(root)",
+     "::view-transition-new(root)",
+     "::view-transition-old(root)"
+    ]
+   }
+  }
+ ]
+}

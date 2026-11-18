@@ -1,0 +1,30 @@
+/* case.css: styles for the case-study layer only. Loaded only in case mode. */
+.case-target { outline: 2px dashed #d97706; outline-offset: 4px; }
+.case-pin {
+  z-index: 40; width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid #fff; background: #d97706; color: #fff;
+  font: 700 13px/1 system-ui, sans-serif; cursor: pointer;
+  box-shadow: 0 2px 8px #0004;
+}
+.case-pin:focus-visible { outline: 3px solid #12182b; outline-offset: 2px; }
+.case-note {
+  position: fixed; inset: auto; margin: 0; padding: 14px 16px;
+  border: 0; border-radius: 10px; background: #12182b; color: #faf9f5;
+  font: 15px/1.5 system-ui, sans-serif; box-shadow: 0 10px 30px #0006;
+}
+.case-note h2 { font-size: 17px; margin: 0 0 6px; }
+.case-note p { margin: 0; }
+.case-kind { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #fcd34d; margin-bottom: 4px !important; }
+.case-panel {
+  position: fixed; left: 16px; bottom: 16px; z-index: 41; width: min(300px, calc(100vw - 32px));
+  padding: 12px 14px; border-radius: 10px; background: #12182bf2; color: #faf9f5;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+.case-panel dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 8px 0; }
+.case-panel dt { opacity: 0.75; }
+.case-panel dd { margin: 0; font: 600 16px/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.case-title { font-weight: 700; margin: 0; cursor: pointer; }
+.case-panel details:not([open]) + .case-exit { display: inline-block; margin-top: 6px; }
+.case-small { margin: 4px 0; opacity: 0.8; }
+.case-exit { color: #fcd34d; }
+@media print { .case-layer, .case-panel { display: none; } .case-target { outline: none; } }

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admissions · Example School</title>
+  <link rel="canonical" href="https://example-school.test/next.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/polish.css">
+  <link rel="stylesheet" href="/css/demo.css">
+  <!-- Test hooks: did a view transition run, and was this page prerendered? -->
+  <script>
+    addEventListener('pagereveal', e => { window.__vt = !!e.viewTransition; });
+    window.__prerendered = document.prerendering === true;
+  </script>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get('case');
+      if (q === '0') sessionStorage.removeItem('case');
+      if (q === '1') sessionStorage.setItem('case', '1');
+      if (sessionStorage.getItem('case') === '1') {
+        document.documentElement.classList.add('case-on');
+        addEventListener('DOMContentLoaded', function () { import('/case/case.js').catch(function () {}); });
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">Example School</a>
+    <nav aria-label="Main"><a class="link" href="/">Home</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <h1>Admissions</h1>
+      <p>Four steps. Call or WhatsApp the office to start.</p>
+    </section>
+    <section id="contact"><h2>Contact</h2><p><a href="tel:+910000000000">+91 00000 00000</a></p></section>
+  </main>
+</body>
+</html>

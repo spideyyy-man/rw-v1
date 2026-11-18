@@ -1,0 +1,325 @@
+1. The master classification
+Your collection can be divided into 12 functional categories.
+Category	Purpose
+1. UI/UX & Design	Build visually impressive interfaces
+2. Agent Skills	Give Claude specialized capabilities and instructions
+3. Agent Frameworks	Build and orchestrate autonomous agents
+4. MCP Servers & Connectors	Connect Claude to external tools and services
+5. Coding & Development	Improve coding, debugging and architecture
+6. Planning & Project Management	Manage complex development projects
+7. Memory & Context	Preserve knowledge across sessions
+8. Research & Knowledge	Understand codebases, documents and information
+9. Marketing & SEO	Improve discoverability and conversion
+10. Media & Content Creation	Generate audio, presentations and video
+11. Model & Token Optimization	Reduce context usage and manage model access
+12. Developer Experience	Improve the Claude Code terminal workflow
+
+One repository can belong to multiple categories. I'll distinguish its primary purpose from its installation format.
+2. Open-source applications and self-hosted services
+These are not Claude skills. They are standalone applications that can replace commercial software or provide infrastructure for your workflow.
+Name	Actual function	What you would use it for
+Open Higgsfield	AI image/video generation studio	Generate and manage AI visual content across models
+Voice Studio	Voice processing and generation suite	Voice cloning, transcription, dubbing and audio
+OpenSEO	SEO analytics and automation	Keyword research, backlinks, site audits and rank tracking
+AppFlowy	Notion-like workspace	Documents, databases, project boards and knowledge management
+OpenWhispr	Voice-to-text dictation	Speak instead of typing, including offline workflows
+OpenProject	Project management platform	Tasks, timelines, Gantt charts and roadmaps
+Cal.com	Scheduling platform	Booking pages, meetings and calendar integrations
+Chatwoot	Customer communication platform	Support inbox, live chat and customer conversations
+Cap	Screen recording platform	Record, edit and share screen recordings
+Open Montage	AI video editing platform	Video creation and editing workflows
+HyperFrames	HTML-based video production framework	Build motion graphics and animated videos using HTML/CSS/JS
+
+Sources: Open-source application overview and project descriptions. 
+Greta.sh+1
+
+
+Important: HyperFrames is a developer-oriented video framework, not a conventional video editor. It fits particularly well with automated motion graphics.
+3. Agent skills and coding methodologies
+These directly influence how an AI coding agent thinks, plans and writes code.
+Name	Primary function	Practical benefit
+Superpowers	Structured software engineering methodology	Brainstorm → plan → implement → test
+Matt Pocock Skills	Engineering workflow skills	TDD, debugging, architecture, PRDs and code review
+ECC (Everything Claude Code)	Comprehensive agent harness	Skills, memory, security, hooks and workflows
+Karpathy Skills	Coding behaviour guidelines	Minimal changes, explicit assumptions, avoid overengineering
+Agent Skills	Reusable coding-agent instructions	Specialized engineering workflows
+Skills by Anthropic	Official agent skill collection	Documents, spreadsheets, PDFs and other tasks
+Ponytail	Minimalist coding methodology	Avoid unnecessary abstractions and code
+Caveman	Concise response behaviour	Reduce unnecessary explanations and token usage
+I Have ADHD	Response-formatting skill	Put the answer first and maintain focus
+Humanizer	Writing refinement skill	Reduce generic AI-sounding language
+NVIDIA Skill Inspector	Skill inspection and evaluation	Inspect and assess agent skills before using them
+
+A distinction worth understanding:
+- Superpowers changes the development process.
+- Matt Pocock provides focused engineering workflows.
+- Karpathy changes coding discipline.
+- Ponytail discourages unnecessary code.
+- ECC is a broader system that combines several agent capabilities.
+These are overlapping, not necessarily complementary. Installing all of them can produce conflicting instructions. 
+Fran Pradas+2
+
+4. Agent orchestration and multi-agent frameworks
+These are more than ordinary skills. They help coordinate multiple agents, specialized roles and complex development tasks.
+Name	Function
+oh-my-claudecode	Multi-agent orchestration for Claude Code; parallelizes tasks and coordinates agent teams
+BMAD Method	Business-oriented agile development methodology using specialized AI roles
+GSD (Get Shit Done)	Spec-driven execution system for large projects
+gstack	Virtual engineering organization with roles such as CEO, designer, engineer and QA
+Archon	Knowledge and task-management infrastructure for AI coding agents
+wshobson/agents	Collection of specialized agents, plugins, commands and skills
+learn-claude-code	Educational project demonstrating how to build an agentic coding harness
+AgentMemory	Memory infrastructure for AI agents
+Beads	Persistent, dependency-aware task tracking for coding agents
+Vibe Kanban	Visual task board for managing AI coding agents and parallel coding work
+
+The difference:
+- BMAD = how to organize product development.
+- GSD = how to execute a large specification.
+- gstack = specialized virtual team.
+- oh-my-claudecode = agent coordination.
+- Beads = persistent task/dependency tracking.
+- Vibe Kanban = visual management of coding tasks.
+
+Dmytro Horkhover+2
+5. Research, reverse engineering and knowledge systems
+These help an agent understand things beyond the immediate code it is writing.
+Name	Function	Example use
+REA (Reverse Engineer Anything)	Investigates application behaviour, source structures and binaries	Understand how a competitor's app implements a feature
+Graphify	Converts codebases and documentation into knowledge graphs	Understand relationships between modules
+Understand Anything	Creates interactive knowledge graphs	Explore a repository or knowledge base visually
+Last 30 Days	Recent community research	Find what people have discussed about a technology recently
+Agent Reach	Internet research access for agents	Search X, Reddit, YouTube, GitHub and other platforms
+Firecrawl	Web scraping and crawling infrastructure	Extract website content for RAG and research
+Repomix	Packages repositories into LLM-friendly context	Feed an entire codebase into an AI model
+Serena	Semantic code intelligence and editing through MCP	Find symbols, references and edit code intelligently
+Archon	Knowledge and task infrastructure for AI coding agents	Maintain project knowledge and coordinate development
+Career Ops	AI-assisted job search	Match job descriptions against your CV
+System Prompts and Models	Collection of AI system prompts and model information	Study how different AI products structure prompts
+
+A particularly useful distinction:
+- Graphify builds a structured, queryable graph from technical material.
+- Understand Anything emphasizes interactive visual exploration.
+- Repomix packages code into a portable context file.
+- Serena gives agents semantic understanding of code.
+- REA investigates how software actually works, including software without accessible source code.
+REA is especially different from a conventional codebase analyzer. 
+GitHub+4
+
+6. Context, memory and token optimization
+These address a major weakness of coding agents: losing context, consuming too many tokens and becoming inconsistent during long projects.
+Name	Function
+Claude-Mem	Persistent memory across Claude Code sessions
+AgentMemory	Memory storage and retrieval for agents
+Headroom	Compresses files, tool outputs, logs and context before sending them to LLMs
+RTK	Reduces token consumption from terminal command outputs
+Caveman	Makes agent responses concise
+Ponytail	Encourages minimal implementations and fewer unnecessary abstractions
+Planning with Files	Maintains plans, findings and progress in persistent files
+Headroom (second mention)	Also supports context optimization through proxy/MCP integrations
+
+Don't confuse these:
+Tool	What it optimizes
+Claude-Mem	What the agent remembers
+Headroom	How much context reaches the model
+RTK	How much terminal output reaches the model
+Planning with Files	How work and decisions persist
+Caveman	How much the agent says
+Ponytail	How much code the agent writes
+
+
+GitHub+2
+7. UI/UX, frontend design and visual communication
+This is one of the most valuable categories for premium SaaS development.
+
+These are primarily reusable design skills, not standalone design applications.
+Name	Function	What it improves
+UI UX Pro Max	Comprehensive UI/UX design intelligence	Design systems, colours, typography, layouts and components
+Taste	Art direction and visual taste	Makes interfaces distinctive and premium
+Impeccable	Frontend design vocabulary and critique	Visual refinement and elimination of generic UI
+Archify	Diagram and architecture visualization	Turns concepts and systems into diagrams
+Diagram Design	Editorial-quality diagrams	Architecture, technical explanations and infographics
+PPT Master	Presentation creation	Professional, editable PowerPoint presentations
+
+How they differ:
+- UI UX Pro Max: establishes design direction and design-system decisions.
+- Taste: develops the overall visual identity.
+- Impeccable: critiques and polishes the implementation.
+- Archify: explains complex systems visually.
+- Diagram Design: creates polished technical diagrams.
+- PPT Master: creates presentation deliverables.
+You could use these at different stages of the same SaaS project, rather than expecting one to do everything. 
+Plug and Ship+2
+
+8. Marketing, SEO and content
+Name	Function
+Marketing Skills	Marketing workflows covering copywriting, SEO, CRO and growth
+Humanizer	Makes writing sound more natural and less formulaic
+OpenSEO	Actual SEO analytics platform, with MCP integration
+Career Ops	Job search, resume tailoring and application assistance
+Last 30 Days	Researches recent public discussions and market sentiment
+
+Marketing Skills and OpenSEO are different:
+- Marketing Skills tells your agent how to approach marketing.
+- OpenSEO gives it access to SEO research and performance data.
+Humanizer is a writing refinement tool, not a guarantee that content will pass AI detectors or plagiarism checks. 
+OpenSEO+2
+
+9. Video, animation and creative production
+Name	Function
+HyperFrames	Programmatic video and motion graphics using web technologies
+Open Montage	Video production and editing workflows
+Open Higgsfield	AI image and video generation
+VoiceStudio	Voice cloning, speech generation, dubbing and transcription
+lemo-opuscar	A creative AI-generated film/showcase project featuring 98 Best Picture winners, recreated with different visual styles
+
+The last one is important: lemo-opuscar is not a general-purpose Claude Code skill. It's a creative project demonstrating agent-directed visual production. 
+GitHub+2
+
+10. MCP servers, integrations and external connectivity
+These let Claude interact with external systems instead of merely generating code or advice.
+Name	Function	Type
+Firecrawl	Crawls websites and extracts structured content	MCP / API / platform
+Serena	Semantic code navigation and editing	MCP server
+OpenSEO	SEO data and research access	MCP / application
+Agent Reach	Accesses internet research sources	CLI / agent integration
+REA	Reverse-engineering tools for agents	MCP / CLI
+Archon	Agent knowledge and task infrastructure	Agent infrastructure
+Chatwoot	Customer support conversations	Application / APIs
+Cal.com	Scheduling and booking	Application / APIs
+GitHub integrations via official plugins	Repository, issue and PR operations	Plugin / MCP integration
+
+MCP is the connection mechanism; it isn't the skill itself. For example, Firecrawl supplies website extraction tools, while a research skill tells Claude how to use those tools effectively.
+11. Model routing and coding environment management
+Name	Function	Why it matters
+FreeLLMAPI	Aggregates free LLM provider endpoints behind one OpenAI-compatible API	Use multiple model providers through one endpoint
+CC Switch	Desktop manager for model providers, MCP servers, prompts and skills	Switch between coding-agent configurations
+Claude Code Router	Routes Claude Code requests to different models/providers	Control model selection and routing
+Codex Plugin for Claude Code	Allows Claude Code to delegate tasks or request reviews from Codex	Combine two coding agents
+Claude HUD	Displays session context, tools, agents and task progress	Monitor agent activity
+RTK	Terminal-output compression	Reduce unnecessary token consumption
+Headroom	Context compression and proxy infrastructure	Reduce model input overhead
+
+FreeLLMAPI is particularly interesting for experimentation. It aggregates provider free tiers, but those quotas are not guaranteed permanent capacity. Providers can change rate limits, availability and terms. 
+GitHub+2
+
+12. Developer productivity and project execution
+Name	Function
+GSD	Structured, specification-driven project execution
+Planning with Files	Persistent project planning and progress tracking
+Beads	Dependency-aware issue and task tracking
+Vibe Kanban	Visual management of parallel AI coding tasks
+Repomix	Repository context packaging
+Learn Claude Code	Educational material for understanding how coding agents work
+Claude Code Best Practices	Guidance for using Claude Code effectively
+Official Claude Plugins	Anthropic's official plugin ecosystem
+Awesome Claude Skills	Curated directory of third-party skills
+wshobson/agents	Specialized agent and plugin collection
+
+
+13. Important corrections to your original classification
+Some names in your list are easy to confuse.
+Your entry	Correct interpretation
+NVIDIA's Skill Inspector	NVIDIA SkillSpector, a security scanner for agent skills
+REA	Reverse Engineer Anything
+lemo-opuscar	Creative film-generation showcase, not a coding skill
+Multica	Likely the Multica AI publisher of Karpathy Skills, not a separate tool in this list
+Agent Skills	Generic term; could also mean a specific repository
+Open Project	OpenProject project-management application
+OpenWhisper	Likely OpenWhispr, the voice-dictation application
+Open Montage	Creative video production project
+FreeLLMAPI	Model aggregation and routing infrastructure
+Claude Plugins Official	Official Claude Code plugin directory
+
+NVIDIA SkillSpector deserves special attention: it scans skills for suspicious instructions, prompt injection, data exfiltration and other security risks. This is particularly relevant when installing third-party repositories. 
+GitHub+2
+
+14. What is actually worth installing?
+Having 60+ tools doesn't make your agent 60 times better. It can make it slower, more expensive and inconsistent.
+
+For your full-stack development, premium SaaS UI/UX and AI engineering work, I'd prioritize this stack:
+Recommended core stack
+High priority
+Engineering
+- Superpowers
+- Matt Pocock Skills
+- Karpathy Skills
+- Serena
+- Firecrawl
+
+Design
+- UI UX Pro Max
+- Taste
+- Impeccable
+- HyperFrames
+
+Project execution
+- GSD
+- Planning with Files
+- Beads
+
+Memory and context
+- Claude-Mem
+- RTK
+- Headroom
+
+Research
+- Agent Reach
+- Last 30 Days
+- Graphify
+- REA
+
+Security
+
+- NVIDIA SkillSpector
+
+15. How the complete ecosystem fits together
+This is the bigger picture. Each category solves a different problem in an AI-assisted development environment.
+Claude Code / Codex
+
+The agent runtime
+
+
+Skills
+
+Knowledge & behaviour
+
+
+Plugins
+
+Packaged capabilities
+
+
+MCP
+
+External connectivity
+
+
+Hooks
+
+Event-driven automation
+
+
+Memory
+
+Persistent context
+
+
+CLI tools
+
+Developer utilities
+
+
+
+
+Execution and deliverables
+
+Applications · Websites · Research · Videos · Documents
+
+
+16. Three things you should not overlook
+1. Overlapping skills: Superpowers, ECC, Matt Pocock and GSD can overlap. Don't enable every workflow simultaneously.
+2. Security: Third-party skills can contain executable scripts and malicious instructions. Inspect them with SkillSpector, review their source and test in a restricted environment.
+3. Maintenance: Self-hosted applications require updates, storage, backups and sometimes paid API keys. Open source doesn't automatically mean free to operate.
+
+Harness Hub+2

@@ -1,0 +1,167 @@
+{
+  "when": "2026-11-05T18:55:30.701Z",
+  "pass": 32,
+  "fail": 0,
+  "results": [
+    {
+      "name": "menu: button sets aria-expanded=true and shows menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "menu: Escape closes and returns focus to the button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "action bar: 4 labelled actions, each >= 48px tall and >= 44px wide",
+      "ok": true,
+      "detail": "Call 90x64, WhatsApp 90x64, Directions 90x64, Enquire 90x64"
+    },
+    {
+      "name": "links: tel: uses +countrycode, wa.me uses digits only",
+      "ok": true,
+      "detail": "4 links"
+    },
+    {
+      "name": "header: hides on scroll down, returns on a small scroll up",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "focus not obscured: no focused item fully hidden by sticky header or bar",
+      "ok": true,
+      "detail": "fully hidden 0, partly 0"
+    },
+    {
+      "name": "action bar: hidden while a text field has focus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: nav links visible, menu button and action bar hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reflow: no horizontal scroll at 320px (1.4.10)",
+      "ok": true,
+      "detail": "overflow 0px"
+    },
+    {
+      "name": "reduced motion: header transition collapses to ~1ms",
+      "ok": true,
+      "detail": "1ms"
+    },
+    {
+      "name": "fields: autocomplete name / tel-national, type=tel, numeric date boxes not bday",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fields: font-size >= 16px (no iOS focus zoom) and controls >= 48px tall",
+      "ok": true,
+      "detail": "min font 16px, min height 48px"
+    },
+    {
+      "name": "submit empty: error summary shown and focused, title starts \"Error:\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "submit empty: only required fields flagged (name, phone), optional date left alone",
+      "ok": true,
+      "detail": "Enter your name | Enter your mobile number"
+    },
+    {
+      "name": "summary link moves focus into the field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "field error is programmatically tied to the input (aria-describedby)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inline: wrong number flagged on blur, error clears while typing the fix",
+      "ok": true,
+      "detail": "Enter a 10-digit mobile number, like 98765 43210"
+    },
+    {
+      "name": "phone: accepts +91 / 0 / spaces / dashes (Postel)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "date: impossible and future dates get specific messages",
+      "ok": true,
+      "detail": "Date of birth must be a real date | Date of birth must be in the past"
+    },
+    {
+      "name": "draft: typed values survive a reload (sessionStorage, this tab only)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "valid submit: opens wa.me with encoded, readable message",
+      "ok": true,
+      "detail": "\"Hello, I would like to ask about admission.\\nName: Test Parent\\nMobile: 98765 43210\\nChild's date of birth: 14 June 2021\\nClass: UKG\\nPlease reply in English.\""
+    },
+    {
+      "name": "valid submit: confirmation shown and focused, with fallback link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "redundant entry: ?dob= from the class finder pre-fills the date",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tamil reply: message is written in Tamil",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "POST failure: says so, keeps typed data, offers a call, button not stuck busy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "POST success: confirmation shown and focused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "colour: every declared token pair meets WCAG AA",
+      "ok": true,
+      "detail": "ink on canvas 16.79; ink-soft on canvas 7.43; ink on surface-alt 15.12; ink-soft on surface-alt 6.69; action-ink on action 17.28; chat-ink on chat 6.83; danger on canvas 6.2; danger on danger-bg 5.75; night-ink on night 16.31; night-accent on night 8.88; line on canvas 3.59; line on surface 3.81; focus on canvas 5.48; night-accent on night 8.88"
+    },
+    {
+      "name": "Tamil: line-height >= 1.7, no capitals, no tracking, small text >= 15px",
+      "ok": true,
+      "detail": "lh ta 1.75 / en 1.60, small ta 15px"
+    },
+    {
+      "name": "Tamil: a real Tamil font rendered the glyphs (no tofu)",
+      "ok": true,
+      "detail": "Nirmala UI×77"
+    },
+    {
+      "name": "buttons: Tamil and English labels wrap, never overflow, at 320px",
+      "ok": true,
+      "detail": "Admissions e h48, Ask on Whats h48, Which class  h48, சேர்க்கை விச h48, வாட்ஸ்அப்பில h58, என் குழந்தைக h58"
+    },
+    {
+      "name": "reflow: type page has no horizontal scroll at 320px",
+      "ok": true,
+      "detail": "overflow 0px"
+    },
+    {
+      "name": "no console errors or page errors on any example",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

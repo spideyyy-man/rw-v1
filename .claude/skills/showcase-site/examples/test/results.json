@@ -1,0 +1,238 @@
+{
+  "chrome": "156.0.8078.49",
+  "date": "2026-11-05T18:43:30.271Z",
+  "pass": 46,
+  "total": 46,
+  "results": [
+    {
+      "name": "404: real 404 status at any depth",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "404: styled page, not the host default",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "404: offers the top tasks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "404: noindex",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "404: suggests nearest page for a typo (/admision)",
+      "ok": true,
+      "detail": "suggested \"Admissions\""
+    },
+    {
+      "name": "share: the four required Open Graph properties",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "name": "share: og:image is an absolute https URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "share: og:image width/height/alt + twitter large card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "share: card file is 1200x630 and under 300 KB",
+      "ok": true,
+      "detail": "1200x630 31 KB"
+    },
+    {
+      "name": "icons: every icon link and the manifest resolve",
+      "ok": true,
+      "detail": "200,200,200,200"
+    },
+    {
+      "name": "structured data: JSON-LD parses and is a School with address and phone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "icons: manifest icons resolve",
+      "ok": true,
+      "detail": "200,200"
+    },
+    {
+      "name": "first paint: LCP element is the hero <img> with fetchpriority=high, not lazy",
+      "ok": true,
+      "detail": "LCP 156 ms (local)"
+    },
+    {
+      "name": "first paint: no layout shift (img has width/height)",
+      "ok": true,
+      "detail": "CLS 0.000"
+    },
+    {
+      "name": "focus: Tab/Shift+Tab through the page, every stop visible",
+      "ok": true,
+      "detail": "46 stops checked"
+    },
+    {
+      "name": "focus: keyboard focus ring is 3px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "focus: link parked under the sticky header is scrolled clear when focused",
+      "ok": true,
+      "detail": "\"Achievements\" covered=false"
+    },
+    {
+      "name": "focus: #fragment jump lands below the sticky header",
+      "ok": true,
+      "detail": "gap 61px"
+    },
+    {
+      "name": "focus (control): without scroll-padding both failures reproduce",
+      "ok": true,
+      "detail": "under-header covered=true, fragment gap -11px"
+    },
+    {
+      "name": "focus: mouse click shows no ring (focus-visible only)",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "cursor: links and buttons pointer, disabled not-allowed",
+      "ok": true,
+      "detail": "{\"link\":\"pointer\",\"btn\":\"pointer\",\"dis\":\"not-allowed\"}"
+    },
+    {
+      "name": "hover: desktop matches (hover:hover) and (pointer:fine)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hover: phone does not match, so no sticky tap-hover",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sound: audio file NOT requested on load",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sound: button starts aria-pressed=false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sound: first press requests audio and sets aria-pressed=true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sound: second press turns it off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "print: nav and quick actions hidden, print-only note shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "print: phone link prints its number",
+      "ok": true,
+      "detail": "\" (tel:+910000000000)\""
+    },
+    {
+      "name": "print: page renders to PDF",
+      "ok": true,
+      "detail": "51 KB"
+    },
+    {
+      "name": "view transition: runs on same-origin navigation",
+      "ok": true,
+      "detail": "pagereveal.viewTransition=true"
+    },
+    {
+      "name": "view transition: skipped under reduced motion",
+      "ok": true,
+      "detail": "pagereveal.viewTransition=false"
+    },
+    {
+      "name": "speculation rules: supported by this Chrome",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "speculation rules: hovering a link triggers a prerender attempt + prefetch",
+      "ok": true,
+      "detail": "prerender: PrerenderingDisabledByDevTools; prefetch ready: true"
+    },
+    {
+      "name": "case: normal visit downloads nothing from /case/",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case: normal visit has no pins",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case: ?case=1 adds one pin per note for this page",
+      "ok": true,
+      "detail": "4 pins"
+    },
+    {
+      "name": "case: every pin has an accessible name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case: pin opens its note (popover)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case: Escape closes the note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case: panel shows measured numbers",
+      "ok": true,
+      "detail": "LCP 68 ms, weight 28 KB"
+    },
+    {
+      "name": "case: with the panel collapsed, no on-screen pin is covered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case: canonical still points at the clean URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case: stays on across pages in this tab",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case: Exit turns it off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "case: with /case/ removed, ?case=1 fails silently (no page error)",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

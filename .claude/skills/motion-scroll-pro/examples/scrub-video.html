@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrubbed video with seek coalescing</title>
+<script src="motion-kit.js"></script>
+<link rel="stylesheet" href="motion-base.css">
+<style>
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; background: #111; color: #eee; }
+  .pad { height: 60vh; display: grid; place-items: center; }
+  [data-scene] { height: 260vh; }
+  .stage { display: grid; place-items: center; }
+  .frame { position: relative; width: min(92vw, 1100px); aspect-ratio: 16 / 9; background: #222; }
+  .frame > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  video { opacity: 0; }
+  .live video { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="pad">Scroll to walk</div>
+<section data-scene id="walk">
+  <div class="stage">
+    <div class="frame">
+      <img src="media/poster.webp" alt="Test pattern panning left to right" width="640" height="360">
+      <!-- No autoplay, no controls, muted, playsinline. data-src so Calm/Save-Data never fetch it. -->
+      <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+  </div>
+</section>
+<div class="pad">After the walk</div>
+<script>
+  (function () {
+    if (MK.calm || (navigator.connection && navigator.connection.saveData)) return;
+    var which = new URLSearchParams(location.search).get('src') || 'dense';
+    var section = document.getElementById('walk');
+    var v = section.querySelector('video');
+    v.setAttribute('data-src', 'media/clip-' + which + '.mp4');
+    window.__vid = MK.scrubVideo(v, section);
+    // Show the video only once it has a real frame (requestVideoFrameCallback where available).
+    function reveal() { section.classList.add('live'); }
+    if ('requestVideoFrameCallback' in v) v.requestVideoFrameCallback(reveal);
+    else v.addEventListener('seeked', reveal, { once: true });
+    v.addEventListener('loadeddata', function () { v.currentTime = 0.001; }, { once: true });
+  })();
+</script>
+</body>
+</html>

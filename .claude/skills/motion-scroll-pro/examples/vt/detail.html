@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail · View Transitions test</title>
+<script src="../motion-kit.js"></script>
+<script src="vt.js"></script>
+<link rel="stylesheet" href="vt.css">
+<style> html:not(.calm) .hero { view-transition-name: hero; } </style>
+<link rel="expect" blocking="render" href="#hero">
+</head>
+<body>
+<header><a href="index.html">Gallery</a></header>
+<main>
+  <p><a href="index.html" id="back">Back to all events</a></p>
+  <div class="hero" id="hero"></div>
+  <h1 id="title">Event</h1>
+  <p>Detail page body text.</p>
+</main>
+<script>
+  // Static hosting: one template, the item comes from the query string.
+  (function () {
+    var items = { 1: ['Sports day', '#2a6f97'], 2: ['Science fair', '#bf0603'], 3: ['Annual day', '#0b7a4b'] };
+    var id = new URLSearchParams(location.search).get('item') || '1';
+    var it = items[id] || items[1];
+    document.getElementById('title').textContent = it[0];
+    document.getElementById('hero').style.setProperty('--c', it[1]);
+  })();
+</script>
+</body>
+</html>

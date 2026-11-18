@@ -1,0 +1,61 @@
+/* motion-base.css: tokens + the scene progress contract. Copy, then retune.
+ * Pairs with motion-kit.js. Every rule here was exercised by test-examples.cjs. */
+
+:root {
+  /* Easing. Built-in `ease` is too weak for UI; never ease-in on an entrance. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);          /* entrances, most UI */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);       /* things that move between two resting places */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);             /* exits only: accelerate away */
+  /* Springs from scripts/spring.mjs. linear() only reshapes time, so each easing
+     must ride on its own duration token or it becomes a different spring. */
+  --spring: linear(0, 0.0059 0.98%, 0.0206 1.96%, 0.0462 3.1%, 0.0788 4.24%, 0.1574 6.53%, 0.3639 11.91%, 0.4639 14.68%, 0.5635 17.78%, 0.6446 20.72%, 0.72 23.98%, 0.7811 27.24%, 0.8322 30.67%, 0.8754 34.42%, 0.9116 38.66%, 0.9401 43.39%, 0.9618 48.78%, 0.9777 55.14%, 0.9879 62.32%, 0.9944 71.13%, 1);          /* k300 c35: no overshoot */
+  --dur-spring: 613ms;
+  --spring-bounce: linear(0, 0.0073 1.05%, 0.0289 2.22%, 0.0622 3.39%, 0.114 4.79%, 0.1592 5.84%, 0.2198 7.13%, 0.4816 12.27%, 0.5997 14.72%, 0.7054 17.17%, 0.7959 19.63%, 0.8705 22.08%, 0.9296 24.53%, 0.9761 27.1%, 1.0113 29.91%, 1.028 31.89%, 1.04 34.11%, 1.0467 36.45%, 1.0486 39.14%, 1.0428 43.81%, 1.0119 57.36%, 1.0016 65.42%, 0.9977 76.05%, 1);   /* k170 c18: 4.9% overshoot */
+  --dur-spring-bounce: 856ms;
+  --dur-press: 120ms;    /* feedback on the thing touched */
+  --dur-small: 180ms;    /* toggles, chips, hover */
+  --dur-medium: 260ms;   /* panels, menus, dialogs entering */
+  --dur-exit: 180ms;     /* exits are shorter than entrances */
+  --stagger: 45ms;       /* per item; cap the total at ~300ms */
+}
+
+/* ---- scene progress: [data-scene] gets --p from 0 to 1 across its sticky travel ---- */
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@keyframes mk-progress { from { --p: 0; } to { --p: 1; } }
+
+[data-scene] { position: relative; }
+[data-scene] > .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+
+@supports (animation-timeline: view()) {
+  html:not(.mk-js-scroll):not(.calm) [data-scene] {
+    view-timeline: --scene block;
+    animation: mk-progress linear both;
+    animation-timeline: --scene;                 /* AFTER the shorthand, or it is reset */
+    animation-range: contain 0% contain 100%;    /* = the sticky travel of a tall section */
+  }
+}
+
+/* ---- Calm: a designed layout, not a frozen one. Scenes unpin and show their end state. ---- */
+.calm [data-scene] { --p: 1; height: auto !important; }
+.calm [data-scene] > .stage { position: relative; height: auto; }
+
+/* ---- reveals: native view() where supported, class-based fallback elsewhere ---- */
+@keyframes mk-rise { from { opacity: 0; translate: 0 24px; } }
+@supports (animation-timeline: view()) {
+  html:not(.mk-js-scroll):not(.calm) [data-reveal] {
+    animation: mk-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 10% entry 90%;
+  }
+}
+html.mk-js-scroll:not(.calm) [data-reveal]:not(.is-in) { opacity: 0; translate: 0 24px; }
+html.mk-js-scroll:not(.calm) [data-reveal] {
+  transition: opacity var(--dur-medium) var(--ease-out), translate var(--dur-medium) var(--ease-out);
+}
+
+/* Focus must never be hidden by motion: anything focused inside a reveal shows at once. */
+[data-reveal]:focus-within { opacity: 1 !important; translate: none !important; animation: none !important; transition: none !important; }

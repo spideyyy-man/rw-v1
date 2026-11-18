@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro-interactions and state transitions</title>
+<script src="motion-kit.js"></script>
+<link rel="stylesheet" href="motion-base.css">
+<style>
+  body { margin: 0; font: 18px/1.5 system-ui, sans-serif; color: #1b1d22; background: #f6f3ee; }
+  main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 30vh; display: grid; gap: 2rem; }
+  button { font: inherit; min-height: 48px; }   /* 44px is the WCAG 2.2 AAA target; 48px is comfortable */
+  :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+
+  /* 1. Press feedback: the thing touched answers within one frame. */
+  .btn { padding: .7rem 1.4rem; border: 0; border-radius: 999px; background: #1b1d22; color: #fff; cursor: pointer;
+         transition: scale var(--dur-press) var(--ease-out), background-color var(--dur-small) var(--ease-out); }
+  .btn:active { scale: .97; }
+  @media (hover: hover) and (pointer: fine) { .btn:hover { background: #2d3340; } }
+
+  /* 2. Switch: the thumb travels with a small spring; colour carries the state too (never motion alone). */
+  .switch { inline-size: 64px; block-size: 36px; padding: 0; border: 2px solid #1b1d22; border-radius: 999px;
+            background: #fff; position: relative; cursor: pointer; transition: background-color var(--dur-small) var(--ease-out); }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; inline-size: 26px; block-size: 26px;
+            border-radius: 50%; background: #1b1d22;
+            transition: translate var(--dur-spring-bounce) var(--spring-bounce), background-color var(--dur-small) var(--ease-out); }
+  .switch[aria-checked="true"] { background: #0b7a4b; }
+  .switch[aria-checked="true"]::after { translate: 28px 0; background: #fff; }
+
+  /* 3. Disclosure: <details> that animates open. interpolate-size lets height go to auto.
+        Height is a layout property: fine for one small panel on a click, never on scroll. */
+  details { border-top: 1px solid #ccc; padding: .5rem 0; interpolate-size: allow-keywords; }
+  summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; }
+  details::details-content { block-size: 0; overflow: clip; opacity: 0;
+    transition: block-size var(--dur-medium) var(--ease-out), opacity var(--dur-medium) var(--ease-out),
+                content-visibility var(--dur-medium) allow-discrete; }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+
+  /* 4. Dialog: enters from 96% + transparent, leaves faster than it came. @starting-style gives the
+        "before" state; allow-discrete keeps it displayed while it animates out. */
+  dialog { border: 0; border-radius: 16px; padding: 1.5rem; max-width: 26rem;
+    opacity: 0; scale: .96;
+    transition: opacity var(--dur-exit) var(--ease-exit), scale var(--dur-exit) var(--ease-exit),
+                overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete; }
+  dialog[open] { opacity: 1; scale: 1;
+    transition: opacity var(--dur-medium) var(--ease-out), scale var(--dur-medium) var(--ease-out),
+                overlay var(--dur-medium) allow-discrete, display var(--dur-medium) allow-discrete; }
+  @starting-style { dialog[open] { opacity: 0; scale: .96; } }
+  dialog::backdrop { background: rgb(0 0 0 / 0); transition: background-color var(--dur-medium), overlay var(--dur-medium) allow-discrete, display var(--dur-medium) allow-discrete; }
+  dialog[open]::backdrop { background: rgb(0 0 0 / .4); }
+  @starting-style { dialog[open]::backdrop { background: rgb(0 0 0 / 0); } }
+
+  /* 5. Staggered entrance: 45ms apart, capped so the last item waits at most ~300ms. */
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .list li { padding: .8rem 1rem; background: #fff; border-radius: 10px;
+    --i: sibling-index();
+    animation: item-in var(--dur-medium) var(--ease-out) both;
+    animation-delay: calc(min(var(--i) - 1, 6) * var(--stagger)); }
+  @supports not (order: sibling-index()) {
+    .list li:nth-child(2) { --i: 2; } .list li:nth-child(3) { --i: 3; } .list li:nth-child(4) { --i: 4; }
+    .list li:nth-child(5) { --i: 5; } .list li:nth-child(n+6) { --i: 6; }
+    .list li { animation-delay: calc((var(--i, 1) - 1) * var(--stagger)); }
+  }
+  @keyframes item-in { from { opacity: 0; translate: 0 12px; } }
+
+  /* Calm: keep the state change and its colour/opacity fade; drop travel, scale and bounce. */
+  .calm .btn:active { scale: none; }
+  .calm .switch::after { transition: background-color var(--dur-small) linear; }
+  .calm dialog, .calm dialog[open] { scale: none; }
+  .calm .list li { animation-name: item-fade; animation-delay: 0s; }
+  @keyframes item-fade { from { opacity: 0; } }
+  .calm details::details-content { transition: opacity var(--dur-small) linear, content-visibility var(--dur-small) allow-discrete; }
+</style>
+</head>
+<body>
+<main>
+  <section><button class="btn" id="press">Book a visit</button></section>
+  <section style="display:flex;gap:1rem;align-items:center">
+    <button class="switch" role="switch" aria-checked="false" id="sw" aria-labelledby="sw-l"></button>
+    <span id="sw-l">Calm mode (less motion)</span>
+  </section>
+  <details id="faq"><summary>What are the school hours?</summary><p>Placeholder answer used for the motion test only.</p></details>
+  <section>
+    <button class="btn" id="open">Open dialog</button>
+    <dialog id="dlg" aria-labelledby="dlg-h"><h2 id="dlg-h">Enquiry</h2><p>Dialog content.</p>
+      <button class="btn" id="close">Close</button></dialog>
+  </section>
+  <ul class="list" id="list"><li>One</li><li>Two</li><li>Three</li><li>Four</li><li>Five</li><li>Six</li><li>Seven</li><li>Eight</li></ul>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script>
+  var sw = document.getElementById('sw');
+  sw.setAttribute('aria-checked', String(MK.calm));
+  sw.addEventListener('click', function () {
+    var on = sw.getAttribute('aria-checked') !== 'true';
+    sw.setAttribute('aria-checked', String(on));
+    MK.setCalm(on);                                   // the site-level Calm setting, remembered
+    document.getElementById('status').textContent = on ? 'Calm mode on' : 'Calm mode off';
+  });
+  var dlg = document.getElementById('dlg');
+  document.getElementById('open').onclick = function () { dlg.showModal(); };
+  document.getElementById('close').onclick = function () { dlg.close(); };
+</script>
+</body>
+</html>

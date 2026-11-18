@@ -1,0 +1,147 @@
+/* ui-ux-pro · example token sheet + base (tested in Chrome 156, see examples/README.md)
+   Three tiers. Components read tier 3 (or tier 2), never tier 1.
+   Re-theme a client by changing tier 1 and re-running:
+     node ../scripts/contrast.cjs --css tokens.css --pair ink:canvas --pair ink-soft:canvas ...
+   No framework, no build step. */
+
+/* ---------- Tier 1 · primitives: raw values only ---------- */
+:root {
+  --navy-900: #0F1B2D;  --navy-800: #182A45;  --navy-100: #E6ECF4;
+  --ivory-50: #FBF8F2;  --sand-100: #F2ECE0;  --white: #FFFFFF;
+  --ink-900: #14181F;   --ink-600: #4A5260;   --stone-500: #8A8272;
+  --green-700: #11683F; --green-800: #0B5131;
+  --red-700: #B42318;   --red-50: #FDECEA;
+  --gold-400: #E3B341;
+  --blue-600: #1F5FD1;
+}
+
+/* ---------- Tier 2 · semantic roles (contrast-checked pairs) ---------- */
+:root {
+  --color-canvas: var(--ivory-50);
+  --color-surface: var(--white);
+  --color-surface-alt: var(--sand-100);
+  --color-ink: var(--ink-900);          /* 16.8:1 on canvas */
+  --color-ink-soft: var(--ink-600);     /* 7.4:1 on canvas: secondary text, still body-safe */
+  --color-line: var(--stone-500);       /* 3.6:1: input borders (1.4.11 non-text) */
+  --color-action: var(--navy-900);      /* primary button ground */
+  --color-action-hover: var(--navy-800);
+  --color-action-ink: var(--white);     /* 17.3:1 on action */
+  --color-chat: var(--green-700);       /* WhatsApp button ground, 6.8:1 with white */
+  --color-chat-hover: var(--green-800);
+  --color-chat-ink: var(--white);
+  --color-danger: var(--red-700);       /* 5.8:1 on danger-bg, 6.0:1 on canvas */
+  --color-danger-bg: var(--red-50);
+  --color-focus: var(--blue-600);       /* focus ring, 5.5:1 on canvas */
+  --color-night: var(--navy-900);       /* dark band ground */
+  --color-night-ink: var(--ivory-50);
+  --color-night-accent: var(--gold-400);/* gold only on dark, never on light */
+
+  /* Spacing: 4px base. Tight steps inside groups, big steps between sections. */
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem;  --space-7: 3rem;  --space-8: 4rem;
+  --space-9: 6rem;   --space-10: 8rem;
+  --section: clamp(var(--space-7), 6vw + 1rem, var(--space-10));
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --measure: 65ch;
+
+  /* Type: fluid steps (rem + vw, so browser zoom and OS text size still work).
+     Rule: max <= 2.5x min on every step. */
+  --step--1: clamp(.875rem, .85rem + .1vw, .9375rem);
+  --step-0:  clamp(1rem, .96rem + .2vw, 1.125rem);
+  --step-1:  clamp(1.125rem, 1.05rem + .4vw, 1.375rem);
+  --step-2:  clamp(1.375rem, 1.2rem + .8vw, 1.875rem);
+  --step-3:  clamp(1.75rem, 1.45rem + 1.4vw, 2.625rem);
+  --step-4:  clamp(2.125rem, 1.6rem + 2.4vw, 3.75rem);
+  --lh-body: 1.6;  --lh-head: 1.12;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-text: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-tamil: "Hind Madurai", "Noto Sans Tamil", "Nirmala UI", "Tamil Sangam MN", Latha, sans-serif;
+
+  /* Shape, depth, motion */
+  --radius-1: 6px; --radius-2: 12px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(15 27 45 / .08), 0 2px 6px rgb(15 27 45 / .06);
+  --shadow-2: 0 4px 12px rgb(15 27 45 / .10), 0 12px 32px rgb(15 27 45 / .10);
+  --dur-fast: 140ms; --dur-ui: 220ms;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+
+  /* Ergonomics */
+  --tap: 48px;           /* our floor; WCAG 2.5.8 AA minimum is 24px */
+  --header-h: 64px;
+  --bar-h: 64px;         /* mobile action bar, excluding safe-area inset */
+}
+
+/* ---------- Tier 3 · component tokens ---------- */
+:root {
+  --btn-h: var(--tap);
+  --btn-pad-x: var(--space-5);
+  --btn-radius: var(--radius-pill);
+  --field-h: 52px;
+  --field-border: 1.5px solid var(--color-line);
+  --field-radius: var(--radius-1);
+}
+
+/* ---------- Tamil: own metrics, not English ones ---------- */
+:lang(ta) {
+  --font-text: var(--font-tamil);
+  --font-display: var(--font-tamil);
+  --lh-body: 1.75;      /* stacked vowel signs need room */
+  --lh-head: 1.3;
+}
+/* Restate inherited properties where the language changes. Redefining a token does NOT
+   re-style text that inherits an already-computed value from <body> (found in testing:
+   a lang="ta" block kept the English 1.6 line height and the English font stack).
+   Use the attribute selector, not :lang(), so headings keep their own line height. */
+[lang|="ta"] { font-family: var(--font-text); line-height: var(--lh-body); }
+:lang(ta) .eyebrow, :lang(ta) .btn { text-transform: none; letter-spacing: 0; }
+:lang(ta) em { font-style: normal; font-weight: 700; }  /* Tamil has no true italic tradition */
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  /* Focus Not Obscured (2.4.11): keep focused items clear of sticky header and bar */
+  scroll-padding-top: calc(var(--header-h) + var(--space-3));
+  scroll-padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + var(--space-3));
+}
+body {
+  margin: 0; background: var(--color-canvas); color: var(--color-ink);
+  font: 400 var(--step-0)/var(--lh-body) var(--font-text);
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: var(--lh-head); text-wrap: balance; margin: 0 0 var(--space-3); }
+h1 { font-size: var(--step-4); } h2 { font-size: var(--step-3); } h3 { font-size: var(--step-2); }
+:lang(ta) h1 { font-size: calc(var(--step-4) * .8); }
+:lang(ta) h2 { font-size: calc(var(--step-3) * .82); }
+p, li { max-width: var(--measure); text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+.on-night { background: var(--color-night); color: var(--color-night-ink); --color-focus: var(--color-night-accent); }
+.wrap { max-width: 76rem; margin-inline: auto; padding-inline: var(--gutter); }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--space-3); top: -100px; z-index: 100; background: var(--color-action); color: var(--color-action-ink); padding: var(--space-3) var(--space-4); border-radius: var(--radius-1); }
+.skip:focus { top: var(--space-3); }
+
+/* Buttons: one component, variants by role. States: hover, focus-visible, active, disabled, busy. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--btn-h); padding: var(--space-2) var(--btn-pad-x);
+  border: 1.5px solid transparent; border-radius: var(--btn-radius);
+  font: 600 var(--step-0)/1.25 var(--font-text); text-decoration: none; text-align: center;
+  cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.btn--primary { background: var(--color-action); color: var(--color-action-ink); }
+.btn--chat    { background: var(--color-chat);   color: var(--color-chat-ink); }
+.btn--secondary { background: transparent; color: var(--color-ink); border-color: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: var(--color-action-hover); }
+  .btn--chat:hover { background: var(--color-chat-hover); }
+  .btn--secondary:hover { background: var(--color-surface-alt); }
+}
+.btn:active { transform: translateY(1px); }
+.btn[aria-disabled="true"], .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn svg { width: 1.25em; height: 1.25em; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

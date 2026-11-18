@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Example School</title>
+  <meta name="robots" content="noindex">
+  <!-- Absolute paths: this file is served at ANY missing URL, at any depth. -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/polish.css">
+  <link rel="stylesheet" href="/css/demo.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">Example School</a>
+    <nav aria-label="Main"><a class="link" href="/next.html">Admissions</a></nav>
+  </header>
+  <main id="main">
+    <section class="err">
+      <h1>This page is not here.</h1>
+      <p lang="ta">இந்தப் பக்கம் இங்கே இல்லை.</p>
+      <p id="suggest" hidden>Did you mean <a id="suggest-link" href="/"></a>?</p>
+      <p>Most parents come for one of these:</p>
+      <ul>
+        <li><a href="/next.html">Admissions enquiry</a></li>
+        <li><a href="tel:+910000000000">Call the office: +91 00000 00000</a></li>
+        <li><a href="https://wa.me/910000000000">WhatsApp the office</a></li>
+        <li><a href="/">Home page</a></li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    // Suggest the nearest real page for a mistyped address (/admision -> Admissions).
+    // Keep this list in step with the site's pages.
+    (function () {
+      var pages = { 'admissions': '/next.html', 'contact': '/next.html#contact', 'about': '/', 'home': '/' };
+      var slug = location.pathname.split('/').filter(Boolean).pop() || '';
+      slug = slug.replace(/\.html?$/, '').toLowerCase();
+      function dist(a, b) {
+        var d = [], i, j;
+        for (i = 0; i <= a.length; i++) d[i] = [i];
+        for (j = 0; j <= b.length; j++) d[0][j] = j;
+        for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+          d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+        return d[a.length][b.length];
+      }
+      var best = null, bestD = 99;
+      Object.keys(pages).forEach(function (k) { var x = dist(slug, k); if (x < bestD) { bestD = x; best = k; } });
+      if (slug && best && bestD <= 3) {
+        var a = document.getElementById('suggest-link');
+        a.href = pages[best]; a.textContent = best.charAt(0).toUpperCase() + best.slice(1);
+        document.getElementById('suggest').hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

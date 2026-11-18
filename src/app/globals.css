@@ -1,26 +1,481 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   RIGHTWAY MATRICULATION SCHOOL — DESIGN SYSTEM
+   Centralized design tokens (colour, type, radius, shadow).
+   Every text/ground pair below is measured (WCAG 2.2 AA, see the
+   comments). Use solid tokens for text, never white/NN alpha:
+   alpha text changes contrast with whatever sits behind it.
+   ============================================================ */
+
+@theme {
+  /* ---- Brand colours ---- */
+  --color-navy: #101d35;
+  --color-navy-900: #0b1424;
+  --color-navy-800: #142241;
+  --color-navy-700: #1d2f52;
+  --color-emerald: #176b50; /* text on ivory 6.1:1, on white 6.5:1; white on it 6.5:1 */
+  --color-emerald-600: #1b7d5d; /* icons on dark only (3:1+), never text on navy */
+  --color-emerald-700: #12563f; /* white on it 8.7:1 */
+  --color-gold: #c8a45d; /* fills and text on DARK grounds only (7.8:1 on navy-900). 2.2:1 on ivory: never text on light */
+  --color-gold-300: #dcc38d; /* text on navy-900 10.7:1, on emerald-700 5.0:1 */
+  --color-gold-ink: #7a5c22; /* gold for text on light grounds: 5.9:1 on ivory, 6.2:1 on white */
+  --color-ivory: #faf9f5;
+  --color-surface: #ffffff;
+  --color-ink: #182333;
+  --color-muted: #5a6477; /* secondary text: 5.7:1 on ivory, 6.0:1 on white */
+  --color-line: #e6e8ec; /* dividers and card edges (decorative only) */
+  --color-field: #838d9e; /* input borders: 3:1+ on white (1.4.11) */
+
+  /* ---- Text on dark grounds (solid, measured) ---- */
+  --color-on-dark: #ffffff;
+  --color-on-dark-soft: #c9d1dd; /* body text: 12.0:1 navy-900, 10.9:1 navy, 5.6:1 emerald-700 */
+  --color-on-dark-muted: #aab4c3; /* meta text on navy / navy-900 only (8.0:1+); 4.1:1 on emerald: not there */
+
+  /* ---- Feedback ---- */
+  --color-danger: #b42318; /* 6.6:1 on white, 6.0:1 on danger-bg */
+  --color-danger-bg: #fdf3f2;
+
+  /* ---- Original logo colours (preserved per brief) ---- */
+  --color-logo-red: #e50914;
+  --color-logo-blue: #1515d9;
+
+  /* ---- Fonts (wired to next/font variables in layout.tsx) ---- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+
+  /* ---- Radii ---- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+
+  /* ---- Shadows ---- */
+  --shadow-soft: 0 1px 2px rgba(16, 29, 53, 0.04), 0 8px 24px rgba(16, 29, 53, 0.06);
+  --shadow-card: 0 2px 6px rgba(16, 29, 53, 0.05), 0 18px 40px rgba(16, 29, 53, 0.1);
+  --shadow-float: 0 24px 60px rgba(16, 29, 53, 0.18);
+
+  /* ---- Animation easing ---- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Fixed layers. The header is 64px until the full laptop nav appears;
+     the phone action bar is 64px. scroll-padding below uses both. */
+  --header-h: 64px;
+  --bar-h: 64px;
+  /* Focus ring colour: emerald on light grounds, gold on dark grounds. */
+  --focus: var(--color-emerald);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 1280px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --header-h: 76px;
   }
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Decorative shapes that sit just outside a column (the gold squares,
+     the CTA ring) must never make the page scroll sideways. clip, not
+     hidden, so the sticky journey keeps working. */
+  overflow-x: clip;
+  /* No smooth scrolling: focus and in-page links land at once, so a
+     focused control is never left off-screen mid-animation (2.4.11).
+     scroll-padding keeps focused items clear of the fixed header. */
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv01", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Phones and tablets: the quick-action bar is fixed at the bottom.
+   Content never hides under it, and focus never lands beneath it. */
+@media (max-width: 1023.98px) {
+  html {
+    scroll-padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+  body {
+    padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* While someone types, the action bar gets out of the keyboard's way. */
+body:has(:is(input:not([type="checkbox"]):not([type="radio"]), textarea, select):focus) .action-bar {
+  display: none;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+/* Dark grounds switch the focus ring to gold (emerald is 2.9:1 on navy). */
+.bg-navy-900,
+.bg-navy,
+.bg-navy-800,
+.bg-emerald-700,
+.tone-dark {
+  --focus: var(--color-gold-300);
+}
+.bg-white,
+.bg-ivory,
+.tone-light {
+  --focus: var(--color-emerald);
+}
+
+/* Accessible focus ring: 3px, offset, 3:1+ against the ground */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+/* Iframes (the map) do not always match :focus-visible */
+iframe:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+
+/* ============================================================
+   TYPOGRAPHY — fluid scale with clamp()
+   Named type-* so the class merger (cn) never mistakes a size for a
+   colour and drops it.
+   ============================================================ */
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .type-hero {
+    font-size: clamp(2.5rem, 1.2rem + 5.2vw, 4.75rem);
+    line-height: 1.04;
+  }
+  /* Home journey title: the hero size, but never taller than the pinned
+     stage allows (11% of the small viewport height), so the words fit on
+     short laptop screens (1366x625) even with WCAG text spacing applied. */
+  .type-journey {
+    font-size: min(clamp(2.5rem, 1.2rem + 5.2vw, 4.75rem), 11svh);
+    line-height: 1.04;
+  }
+  .type-h1 {
+    font-size: clamp(2.3rem, 1.3rem + 3.6vw, 3.5rem);
+    line-height: 1.07;
+  }
+  .type-h2 {
+    font-size: clamp(1.85rem, 1.2rem + 2.4vw, 3rem);
+    line-height: 1.12;
+  }
+  .type-h3 {
+    font-size: clamp(1.35rem, 1rem + 1.2vw, 1.75rem);
+    line-height: 1.2;
+  }
+  .type-lead {
+    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+    line-height: 1.6;
+  }
+  /* Section label: a short gold rule and a quiet sentence-case label.
+     15px, never tracked capitals (they shout, and they fell under 14px). */
+  .eyebrow {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+  }
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+
+@layer components {
+  .container-rw {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  }
+  .section-pad {
+    padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
+  }
+}
+
+/* ============================================================
+   DECORATIVE UTILITIES
+   ============================================================ */
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Hairline rule used in headings/eyebrows */
+  .rule-gold::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--color-gold);
+    vertical-align: middle;
+    margin-right: 0.75rem;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* ============================================================
+   SETTLE — the only entrance motion on content pages.
+   Text is always in the HTML at full strength. Only blocks that
+   start below the fold get a short upward settle as they arrive
+   (set by <Reveal>). Nothing waits on JavaScript to become visible.
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-settle] {
+    transition: transform 650ms var(--ease-out-soft);
+    transition-delay: var(--settle-delay, 0ms);
+  }
+  [data-settle="pending"] {
+    transform: translate3d(var(--settle-x, 0px), var(--settle-y, 18px), 0);
+  }
+  /* Phones: vertical only. A sideways offset makes the page wider than
+     the screen, and mobile browsers then zoom out the whole layout. */
+  @media (max-width: 767.98px) {
+    [data-settle="pending"] {
+      transform: translate3d(0, 18px, 0);
+    }
+  }
+  [data-settle-group] > [data-settle-item] {
+    transition: transform 600ms var(--ease-out-soft);
+    transition-delay: calc(var(--settle-i, 0) * var(--settle-stagger, 80ms));
+  }
+  [data-settle-group="pending"] > [data-settle-item] {
+    transform: translate3d(0, 18px, 0);
+  }
+  [data-settle-group] > [data-settle-item]:nth-child(2) {
+    --settle-i: 1;
+  }
+  [data-settle-group] > [data-settle-item]:nth-child(3) {
+    --settle-i: 2;
+  }
+  [data-settle-group] > [data-settle-item]:nth-child(4) {
+    --settle-i: 3;
+  }
+  [data-settle-group] > [data-settle-item]:nth-child(5) {
+    --settle-i: 4;
+  }
+  [data-settle-group] > [data-settle-item]:nth-child(6) {
+    --settle-i: 5;
+  }
+  [data-settle-group] > [data-settle-item]:nth-child(n + 7) {
+    --settle-i: 6;
+  }
+}
+
+/* ============================================================
+   COLLAPSE — disclosure panels (FAQ answers, menu sub-links), see
+   <Collapse>. The row grows from 0fr to 1fr; closed, the panel is
+   visibility:hidden, so its links leave the tab order. Under reduced
+   motion the global rule below makes it open and close at once.
+   ============================================================ */
+
+.collapse-rows {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--collapse-ms, 300ms) var(--ease-out-soft),
+    visibility 0s linear var(--collapse-ms, 300ms);
+}
+.collapse-rows[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--collapse-ms, 300ms) var(--ease-out-soft),
+    visibility 0s;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+
+@keyframes cue-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* Runs a few times, then rests (2.2.2: nothing moves on its own for long) */
+.cue-nudge {
+  animation: cue-nudge 1.6s ease-in-out 4;
+}
+
+/* ============================================================
+   REDUCED MOTION — hard fallback for CSS motion (GSAP code checks the
+   same setting through gsap.matchMedia)
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* shadcn/ui token bridge — maps shadcn CSS vars to Tailwind colour utilities
+   (bg-background, border-border, etc.) used by shadcn components.
+   NOTE: radius + font remaps intentionally removed so the Rightway design
+   system above keeps ownership of --font-sans/serif and --radius-*. */
+@theme inline {
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  /* --color-muted is owned by the Rightway system above (a TEXT colour).
+     shadcn's near-white muted surface used to override it here and made
+     every text-muted paragraph unreadable (1.05:1). Use var(--muted)
+     directly if a shadcn surface ever needs it. */
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  /* In the base layer (not unlayered) so border-colour utilities such as
+     the form's error border can override it. */
+  * {
+    border-color: var(--color-line);
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }

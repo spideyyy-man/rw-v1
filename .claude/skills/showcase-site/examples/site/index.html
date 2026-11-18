@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example School · Town, District · LKG to Class X</title>
+  <meta name="description" content="Example School, Town: LKG to Class X. School hours 8:50 AM to 4:10 PM. Call +91 00000 00000.">
+  <link rel="canonical" href="https://example-school.test/">
+
+  <!-- Share card: WhatsApp, Facebook, LinkedIn, X, iMessage all read these.
+       Image: 1200x630 JPEG, absolute https URL, under 300 KB (WhatsApp drops larger ones). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Example School">
+  <meta property="og:title" content="Example School · Town">
+  <meta property="og:description" content="LKG to Class X · State board · Since 2016">
+  <meta property="og:url" content="https://example-school.test/">
+  <meta property="og:image" content="https://example-school.test/img/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The school building seen from the air, with the school's name">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:locale:alternate" content="ta_IN">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Icons: SVG for modern browsers, ICO for the rest, 180px PNG for iOS home screen. -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12182b" media="(prefers-color-scheme: dark)">
+
+  <!-- Instant next page on a static host: prerender a same-site link when the
+       pointer rests on it (desktop) or by viewport heuristics (mobile). Chrome/Edge 121+. -->
+  <script type="speculationrules">
+  { "prerender": [{ "where": { "and": [ { "href_matches": "/*" }, { "not": { "selector_matches": "[rel~=nofollow], [download], .no-prerender" } } ] }, "eagerness": "moderate" }] }
+  </script>
+
+  <!-- Structured data: lets search show the school's address, phone and hours.
+       Only confirmed facts go here, exactly as on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "School",
+    "name": "Example School",
+    "url": "https://example-school.test/",
+    "logo": "https://example-school.test/icon-512.png",
+    "image": "https://example-school.test/img/share-card.jpg",
+    "telephone": "+91-00000-00000",
+    "foundingDate": "2016",
+    "address": { "@type": "PostalAddress", "streetAddress": "Street", "addressLocality": "Town", "addressRegion": "Tamil Nadu", "postalCode": "000000", "addressCountry": "IN" },
+    "sameAs": ["https://www.youtube.com/@example"]
+  }
+  </script>
+  <link rel="stylesheet" href="/css/polish.css">
+  <link rel="stylesheet" href="/css/demo.css">
+
+  <!-- Test hook only (not needed in production): records whether a view transition ran. -->
+  <script>addEventListener('pagereveal', e => { window.__vt = !!e.viewTransition; });</script>
+  <!-- Case-study layer: loads ONLY with ?case=1 (or after it, in this tab). Real visitors download nothing. -->
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get('case');
+      if (q === '0') sessionStorage.removeItem('case');
+      if (q === '1') sessionStorage.setItem('case', '1');
+      if (sessionStorage.getItem('case') === '1') {
+        document.documentElement.classList.add('case-on');
+        addEventListener('DOMContentLoaded', function () { import('/case/case.js').catch(function () {}); });
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">Example School</a>
+    <nav aria-label="Main">
+      <a class="link" href="/next.html">Admissions</a>
+      <a class="link" href="/next.html#contact">Contact</a>
+      <a class="link" href="/nowhere">A broken link</a>
+    </nav>
+    <button class="sound-toggle btn" type="button" aria-pressed="false" data-audio="/img/tone.mp3">Sound off</button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero">
+      <!-- The LCP element: real <img>, width/height set (no layout shift), fetched first, never lazy. -->
+      <img src="/img/hero.jpg" width="1280" height="720" alt="The school building from the air" fetchpriority="high">
+      <h1>A school seen at a child's height.</h1>
+      <p>One idea, carried all the way through. Every picture is the school's own.</p>
+      <a class="btn primary" href="/next.html">Admissions enquiry</a>
+      <button class="btn" type="button" disabled>Fees (coming soon)</button>
+    </section>
+
+    <section class="facts" id="facts">
+      <h2>At a glance</h2>
+      <ul>
+        <li><span class="num">300+</span> students</li>
+        <li><span class="num">50+</span> teachers</li>
+        <li>Since <span class="num">2016</span></li>
+      </ul>
+    </section>
+
+    <section class="many" id="many">
+      <h2>Pages</h2>
+      <ul class="cols">
+        <li><a class="link" href="/next.html?p=1">About</a></li><li><a class="link" href="/next.html?p=2">Curriculum</a></li>
+        <li><a class="link" href="/next.html?p=3">Academics</a></li><li><a class="link" href="/next.html?p=4">Activities</a></li>
+        <li><a class="link" href="/next.html?p=5">Achievements</a></li><li><a class="link" href="/next.html?p=6">Faculty</a></li>
+        <li><a class="link" href="/next.html?p=7">Events</a></li><li><a class="link" href="/next.html?p=8">Our years</a></li>
+        <li><a class="link" href="/next.html?p=9">Privacy</a></li><li><a class="link" href="/next.html?p=10">At a glance</a></li>
+      </ul>
+      <div class="spacer"></div>
+      <p><a class="link" href="/next.html?p=11">A link far down the page</a></p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Phone: <a href="tel:+910000000000">+91 00000 00000</a></p>
+      <p class="print-only">Printed from example-school.test. Call to book a visit.</p>
+    </section>
+  </main>
+
+  <nav class="quick-actions" aria-label="Quick actions">
+    <a class="btn" href="tel:+910000000000">Call</a>
+    <a class="btn" href="https://wa.me/910000000000">WhatsApp</a>
+  </nav>
+  <script src="/js/polish.js" defer></script>
+</body>
+</html>

@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# --- excluded for the published repo (kept locally) ---
+# old version dumps (hundreds of MB / GB each)
+/v2
+/v3
+/v4
+/v4-stage
+/lab-backups
+
+# raw source media (~5 GB) — too large for git; served copies live in /public
+/rightway-media-library
+
+# local tooling caches
+/.serena

@@ -1,0 +1,41 @@
+{
+  "title": "How this site was made",
+  "credit": "Design and build: <your studio>. Shown with the client's written permission.",
+  "notes": [
+    {
+      "page": "/",
+      "selector": "#hero img",
+      "kind": "Idea",
+      "title": "One idea, all the way through",
+      "body": "The whole home page is one walk at a child's height. Every picture is the client's own footage, dated on its plate."
+    },
+    {
+      "page": "/",
+      "selector": "#hero h1",
+      "kind": "Craft",
+      "title": "Real text, not text in a picture",
+      "body": "Headings are real HTML: selectable, translatable into Tamil, read by screen readers, and sharp on every screen."
+    },
+    {
+      "page": "/",
+      "selector": ".quick-actions",
+      "kind": "Use",
+      "title": "The parent's job comes first",
+      "body": "Call and WhatsApp stay in the same place on every page, so a parent who is not here for the story can act in one tap."
+    },
+    {
+      "page": "*",
+      "selector": ".site-header nav",
+      "kind": "Access",
+      "title": "Built for keyboards and screen readers",
+      "body": "Skip link, visible focus that never hides under the header, and a Calm mode for people who get motion sick."
+    },
+    {
+      "page": "/next.html",
+      "selector": "h1",
+      "kind": "Use",
+      "title": "Admissions in four steps",
+      "body": "The enquiry asks only what the office needs to call back."
+    }
+  ]
+}
